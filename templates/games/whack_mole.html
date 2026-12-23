@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Whack-a-Mole | QuizPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#0c1020;color:#fff;min-height:100vh;padding:24px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#9295ff}
+.back{background:#191e35;color:#c5c7d8;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:13px}
+.container{max-width:950px;margin:40px auto}
+.heading{text-align:center;margin-bottom:28px}
+.heading h1{font-size:37px;font-weight:800}
+.heading p{color:#9299b5;font-size:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#151a30;border:1px solid #252c49;border-radius:15px;padding:17px;text-align:center}
+.stat span{display:block;color:#9da5c3;font-size:12px;margin-bottom:8px}
+.stat strong{font-size:27px}
+.stat:first-child strong{color:#7eabff}
+.stat:nth-child(2) strong{color:#55dcb4}
+.stat:nth-child(3) strong{color:#ffbd70}
+.game-card{background:#151a30;border:1px solid #252c49;border-radius:22px;padding:25px}
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.level{font-size:12px;color:#aab1ce}
+.level select{background:#222944;color:#fff;border:1px solid #3b4262;padding:9px;border-radius:9px;margin-left:6px}
+.start-btn{border:0;background:#777cff;color:white;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.arena{background:linear-gradient(145deg,#182a35,#172c31);border:1px solid #294c4c;border-radius:18px;padding:22px;position:relative}
+.arena-title{text-align:center;font-size:12px;color:#a8d1c6;margin-bottom:20px;letter-spacing:1px}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:540px;margin:auto}
+.hole{
+ aspect-ratio:1.3;background:radial-gradient(ellipse,#101923 45%,#28433e 48%,#355d4d 70%,#1d3532 72%);
+ border-radius:50%;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ border:3px solid #35574b;
+}
+.mole{
+ border:0;background:none;font-size:clamp(38px,7vw,65px);
+ cursor:pointer;position:absolute;bottom:-100%;transition:bottom .13s ease;
+ user-select:none;
+}
+.hole.active .mole{bottom:5px}
+.hole.active .mole:active{transform:scale(.88)}
+.hole.hit{background:radial-gradient(ellipse,#10221c 45%,#27634e 70%)}
+.game-message{text-align:center;margin-top:20px;color:#aeb6d3;font-size:13px;min-height:20px}
+.game-message strong{color:#55dcb4}
+.bottom{text-align:center;margin-top:19px;color:#8992af;font-size:11px;line-height:1.8}
+body{background:#F1F5FB;color:#263449}
+.back{background:#FFFFFF;color:#173B78;border:1px solid #DCE3EF}
+.logo{color:#173B78}
+.heading p,.level,.game-message,.bottom{color:#64748B}
+.stat,.game-card{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.stat span{color:#64748B}
+.stat:first-child strong,.stat:nth-child(2) strong,.stat:nth-child(3) strong{color:#3978D5}
+.level select{background:#FFFFFF;color:#263449;border-color:#CBD5E1}
+.start-btn{background:#173B78;color:#FFFFFF}
+.start-btn:hover{background:#2855A0}
+.arena{background:linear-gradient(145deg,#DCE8F8,#FFFFFF);border-color:#DCE3EF}
+.arena-title{color:#64748B}
+.hole{border-color:#3978D5}
+.game-message strong{color:#3978D5}
+@media(max-width:600px){
+ body{padding:15px}.container{margin:30px auto}
+ .heading h1{font-size:29px}.game-card{padding:14px}
+ .arena{padding:13px}.holes{gap:8px}
+ .game-top{align-items:flex-start;gap:10px;flex-direction:column}
+}
+body{background:#111827;color:#F8FAFC}
+.back{background:#202B46;color:#CBD5E1;border:1px solid #374151}
+.logo{color:#7957FF}
+.heading p,.level,.game-message,.bottom{color:#CBD5E1}
+.stat,.game-card{background:#202B46;border-color:#374151}
+.stat span{color:#CBD5E1}
+.stat:first-child strong,.stat:nth-child(2) strong{color:#22D3EE}
+.stat:nth-child(3) strong{color:#F5B942}
+.level select{background:#111827;color:#F8FAFC;border-color:#374151}
+.start-btn{background:#7957FF;color:#F8FAFC}
+.start-btn:hover{background:#6543E8}
+.arena{background:linear-gradient(145deg,#202B46,#111827);border-color:#374151}
+.arena-title{color:#CBD5E1}
+.hole{border-color:#374151}
+.game-message strong{color:#22D3EE}
+body{
+background:
+radial-gradient(circle at 15% 18%,rgba(57,198,232,.10),transparent 18%),
+linear-gradient(135deg,#F7FAFF,#EDF5FF 55%,#DCEBFF);
+color:#34445C;
+}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(36,86,166,.055) 2px,transparent 3px);background-size:34px 34px;pointer-events:none;mask-image:linear-gradient(to bottom,#000,transparent)}
+.container,nav{position:relative;z-index:1}.logo{color:#173B78}.back{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+.heading h1{color:#173B78}.heading p,.level,.game-message,.bottom{color:#34445C}
+.stat,.game-card{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.stat span{color:#34445C}.stat strong{color:#2456A6!important}.level select{background:#FFFFFF;color:#34445C;border:1px solid #CBD5E1}
+.start-btn{background:#2456A6!important;color:#FFFFFF!important}.start-btn:hover{background:#173B78!important}
+.arena{background:radial-gradient(circle at 50% 100%,rgba(57,198,232,.12),transparent 38%),linear-gradient(145deg,#EDF5FF,#FFFFFF)!important;border:1px solid #D9E4F2!important}
+.arena-title{color:#34445C}.hole{border:3px solid #2456A6!important;box-shadow:0 8px 16px rgba(23,59,120,.08)}.game-message strong{color:#2456A6}
+body{
+background:
+radial-gradient(circle at 15% 20%,rgba(57,120,213,.14),transparent 18%),
+radial-gradient(circle at 85% 75%,rgba(23,59,120,.12),transparent 20%),
+linear-gradient(135deg,#F1F7FF,#DCE8F8 55%,#F8FBFF);
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:radial-gradient(circle,rgba(57,120,213,.08) 2px,transparent 3px);
+background-size:34px 34px;
+mask-image:linear-gradient(to bottom,#000,transparent);
+}
+.container,nav{position:relative;z-index:1}
+.game-card,.stat{box-shadow:0 14px 34px rgba(23,59,120,.10)}
+.arena{
+background:
+radial-gradient(circle at 50% 100%,rgba(57,120,213,.16),transparent 38%),
+linear-gradient(145deg,#EAF3FF,#FFFFFF);
+box-shadow:inset 0 0 28px rgba(57,120,213,.08);
+}
+.game-card{animation:gameEnter .65s ease both}
+.start-btn{background:linear-gradient(135deg,#173B78,#3978D5)}
+.hole{box-shadow:0 8px 16px rgba(23,59,120,.10)}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{background:radial-gradient(ellipse at 15% 14%,rgba(49,95,196,.17),transparent 32%),radial-gradient(ellipse at 88% 84%,rgba(119,124,255,.08),transparent 28%),#0C1020;color:#F4F6FF}
+nav,.container{position:relative;z-index:1}
+.logo{color:#F4F6FF}.back{background:#131C35;color:#AAB5D0;border:1px solid #2C3B60}
+.back:hover{background:#1B2745;border-color:#527CFF}
+.heading h1{color:#F4F6FF}.heading p,.level,.game-message,.bottom{color:#AAB5D0}
+.stat,.game-card{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.stat span{color:#AAB5D0}.stat strong{color:#F4F6FF}
+.level select{background:#131C35;color:#F4F6FF;border:1px solid #2C3B60}
+.start-btn{background:#315FC4;color:#F4F6FF;transition:background .2s,box-shadow .2s,transform .2s}
+.start-btn:hover{background:#527CFF;box-shadow:0 0 16px rgba(82,124,255,.24)}
+.arena{background:linear-gradient(145deg,#1B2745,#131C35);border:1px solid #2C3B60;box-shadow:inset 0 0 28px rgba(49,95,196,.09)}
+.arena-title{color:#AAB5D0}.hole{border-color:#527CFF;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.game-message strong{color:#39C6E8}
+</style>
+</head>
+<body>
+<nav>
+ <div class="logo">QuizPoint.</div>
+ <a href="/dashboard" class="back">← Back to Games</a>
+</nav>
+
+<main class="container">
+ <header class="heading">
+  <h1>Whack-a-Mole</h1>
+  <p>Stay sharp, react quickly and catch as many moles as possible!</p>
+ </header>
+
+ <section class="stats">
+  <div class="stat"><span>⭐ YOUR SCORE</span><strong id="score">0</strong></div>
+  <div class="stat"><span>⏱ TIME LEFT</span><strong id="time">30</strong></div>
+  <div class="stat"><span>🏆 BEST SCORE</span><strong id="best">0</strong></div>
+ </section>
+
+ <section class="game-card">
+  <div class="game-top">
+   <div class="level">ROUND TIME
+    <select id="duration">
+     <option value="30">30 Seconds</option>
+     <option value="60">60 Seconds</option>
+    </select>
+   </div>
+   <button class="start-btn" id="startBtn" onclick="startGame()">▶ Start Game</button>
+  </div>
+
+  <div class="arena">
+   <div class="arena-title">🌿 MOLE GARDEN · HIT THE MOLES!</div>
+   <div class="holes" id="holes">
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+    <div class="hole"><button class="mole">🐹</button></div>
+   </div>
+  </div>
+
+  <div class="game-message" id="message">Press Start Game when you're ready!</div>
+  <div class="bottom">Each successful hit earns +10 points. Don't let the moles escape!</div>
+ </section>
+</main>
+
+<script>
+const holeElements=[...document.querySelectorAll(".hole")];
+let score=0,timeLeft=30,best=Number(localStorage.getItem("quizpointMoleBest")||0);
+let gameActive=false,clock=null,spawn=null,currentHole=-1;
+const scoreEl=document.getElementById("score");
+const timeEl=document.getElementById("time");
+const bestEl=document.getElementById("best");
+const message=document.getElementById("message");
+const startBtn=document.getElementById("startBtn");
+
+bestEl.textContent=best;
+
+function clearMoles(){
+ holeElements.forEach(h=>{
+  h.classList.remove("active","hit");
+ });
+ currentHole=-1;
+}
+function showMole(){
+ if(!gameActive)return;
+ clearMoles();
+ let next;
+ do{next=Math.floor(Math.random()*holeElements.length)}
+ while(next===currentHole&&holeElements.length>1);
+ currentHole=next;
+ holeElements[next].classList.add("active");
+}
+function startGame(){
+ clearInterval(clock);
+ clearInterval(spawn);
+ clearMoles();
+ score=0;
+ timeLeft=Number(document.getElementById("duration").value);
+ gameActive=true;
+ scoreEl.textContent=score;
+ timeEl.textContent=timeLeft;
+ message.textContent="Go! Catch the moles!";
+ startBtn.textContent="↻ Restart Game";
+ showMole();
+
+ spawn=setInterval(showMole,750);
+ clock=setInterval(()=>{
+  timeLeft--;
+  timeEl.textContent=timeLeft;
+  if(timeLeft<=0)endGame();
+ },1000);
+}
+function hitMole(index){
+ if(!gameActive||index!==currentHole)return;
+ score+=10;
+ scoreEl.textContent=score;
+ holeElements[index].classList.remove("active");
+ holeElements[index].classList.add("hit");
+ currentHole=-1;
+ message.innerHTML="<strong>+10 points!</strong> Nice hit!";
+}
+function endGame(){
+ gameActive=false;
+ clearInterval(clock);
+ clearInterval(spawn);
+ clearMoles();
+ if(score>best){
+  best=score;
+  localStorage.setItem("quizpointMoleBest",best);
+  bestEl.textContent=best;
+  message.innerHTML="🏆 New best score! You scored <strong>"+score+"</strong> points!";
+ }else{
+  message.innerHTML="⏰ Time's up! Final score: <strong>"+score+"</strong> points.";
+ }
+ startBtn.textContent="↻ Play Again";
+}
+holeElements.forEach((hole,index)=>{
+ hole.querySelector(".mole").addEventListener("click",()=>hitMole(index));
+});
+</script>
+</body>
+</html>

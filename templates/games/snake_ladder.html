@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Snake & Ladder | QuizPoint</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#10172b;
+color:white;
+min-height:100vh;
+padding:18px;
+}
+
+a{text-decoration:none;color:#22d3ee;font-weight:bold}
+
+header{
+max-width:1100px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{font-size:24px;font-weight:900;color:white}
+.logo span{color:#8b5cf6}
+
+main{max-width:1100px;margin:30px auto}
+
+.heading{text-align:center;margin-bottom:25px}
+.heading small{color:#22d3ee;font-weight:bold;letter-spacing:2px}
+h1{font-size:35px;margin:10px 0}
+.heading p{color:#aab5d0;font-size:13px}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) 260px;
+gap:20px;
+}
+
+.panel{
+background:#18233d;
+border:1px solid #ffffff15;
+border-radius:18px;
+padding:18px;
+}
+
+.board-wrap{width:100%;max-width:650px;margin:auto}
+
+.board{
+position:relative;
+width:100%;
+aspect-ratio:1;
+display:grid;
+grid-template-columns:repeat(10,1fr);
+grid-template-rows:repeat(10,1fr);
+border:4px solid #10172b;
+overflow:hidden;
+background:white;
+}
+
+.cell{
+position:relative;
+border:1px solid #26334b;
+display:flex;
+align-items:flex-start;
+justify-content:flex-start;
+padding:3px;
+font-size:clamp(9px,1.5vw,15px);
+font-weight:900;
+color:#10172b;
+}
+
+.cell:nth-child(10n+1){background:#f9d84a}
+.cell:nth-child(10n+2){background:#35b8e9}
+.cell:nth-child(10n+3){background:#43c77c}
+.cell:nth-child(10n+4){background:#f18a48}
+.cell:nth-child(10n+5){background:#f26c8b}
+.cell:nth-child(10n+6){background:#e6e9ed}
+.cell:nth-child(10n+7){background:#42c8b5}
+.cell:nth-child(10n+8){background:#9c8bea}
+.cell:nth-child(10n+9){background:#f5b84d}
+.cell:nth-child(10n){background:#4cb7e8}
+
+.cell.start{background:#f9d84a!important}
+.cell.finish{background:#f26c8b!important}
+
+.overlay{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:2;
+}
+
+.tokens{
+position:absolute;
+bottom:2px;
+right:2px;
+display:flex;
+gap:2px;
+z-index:4;
+}
+
+.token{
+width:clamp(11px,2vw,19px);
+height:clamp(11px,2vw,19px);
+border-radius:50%;
+border:2px solid white;
+box-shadow:0 2px 4px #0008;
+}
+
+.red{background:#f43f5e}
+.cyan{background:#06b6d4}
+
+.controls{text-align:center;margin-top:18px}
+
+.dice{
+width:65px;
+height:65px;
+margin:0 auto 12px;
+background:white;
+color:#17213a;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-size:40px;
+box-shadow:0 5px 15px #0004;
+}
+
+.status{
+font-size:14px;
+color:#d4dcf3;
+margin-bottom:14px;
+min-height:20px;
+line-height:1.5;
+}
+
+button{
+border:0;
+border-radius:10px;
+padding:12px 20px;
+background:#8b5cf6;
+color:white;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.player{
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px;
+margin-bottom:10px;
+background:#243453;
+border-radius:10px;
+color:#c1cce4;
+font-size:13px;
+}
+
+.player.active{
+outline:2px solid #8b5cf6;
+background:#30345d;
+color:white;
+}
+
+.dot{width:14px;height:14px;border-radius:50%}
+
+.rules{
+margin-top:20px;
+padding:15px;
+background:#243453;
+border-radius:12px;
+color:#b8c6e1;
+font-size:12px;
+line-height:1.9;
+}
+
+.restart{
+width:100%;
+margin-top:18px;
+background:#263653;
+}
+
+.legend{
+display:flex;
+justify-content:center;
+gap:16px;
+flex-wrap:wrap;
+margin-top:12px;
+font-size:11px;
+color:#c4cee4;
+}
+
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+.panel{padding:12px}
+h1{font-size:28px}
+}
+body{background:#111827;color:#F8FAFC}
+a{color:#22D3EE}
+.logo{color:#F8FAFC}.logo span{color:#7957FF}
+.heading p,.status,.legend,.rules{color:#CBD5E1}
+.heading small{color:#22D3EE}
+.panel,.rules,.player{background:#202B46;border-color:#374151}
+.board{border-color:#111827}
+.dice{background:#F8FAFC;color:#111827}
+button{background:#7957FF;color:#F8FAFC}
+button:hover{filter:brightness(.95);background:#6543E8}
+.player{color:#CBD5E1}
+.player.active{outline-color:#7957FF;background:#202B46;color:#F8FAFC}
+.restart{background:#374151}
+body{background:#F1F5FB;color:#263449}
+a{color:#3978D5}
+.logo{color:#173B78}.logo span{color:#3978D5}
+.heading p,.status,.legend,.rules{color:#64748B}
+.heading small{color:#3978D5}
+.panel,.rules,.player{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.board{border-color:#173B78}
+.dice{background:#FFFFFF;color:#263449;border:1px solid #DCE3EF}
+button{background:#173B78;color:#FFFFFF}
+button:hover{filter:none;background:#2855A0}
+.player{color:#64748B}
+.player.active{outline-color:#3978D5;background:#DCE8F8;color:#263449}
+.restart{background:#DCE8F8;color:#173B78}
+.game-card,main,.layout{position:relative}
+body{
+background:
+radial-gradient(circle at 12% 20%,rgba(57,120,213,.18) 0 3px,transparent 4px),
+radial-gradient(circle at 88% 28%,rgba(57,120,213,.14) 0 4px,transparent 5px),
+linear-gradient(135deg,#EEF5FF,#DCE8F8 55%,#F8FBFF);
+background-size:38px 38px,52px 52px,100% 100%;
+}
+body::before{
+content:"";position:fixed;width:260px;height:260px;left:-130px;bottom:-120px;
+border-radius:50%;background:rgba(57,120,213,.10);box-shadow:110px -420px 0 rgba(23,59,120,.06);
+pointer-events:none;
+}
+.panel{background:rgba(255,255,255,.94);border:1px solid #DCE3EF;box-shadow:0 14px 34px rgba(23,59,120,.10)}
+.board{box-shadow:0 16px 38px rgba(23,59,120,.16)}
+.heading,.layout{animation:gameEnter .65s ease both}
+.player.active{outline:2px solid #3978D5;background:#EDF5FF}
+button{background:linear-gradient(135deg,#173B78,#3978D5)}
+button:hover{background:#2855A0;filter:none}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{
+background:
+radial-gradient(circle at 12% 18%,rgba(57,198,232,.10) 0 3px,transparent 4px),
+linear-gradient(135deg,#F7FAFF,#DCEBFF 58%,#EDF5FF);
+background-size:42px 42px,100% 100%;
+color:#34445C;
+}
+body::before{content:"";position:fixed;left:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(36,86,166,.07);pointer-events:none}
+a{color:#2456A6}.logo{color:#173B78}.logo span{color:#2456A6}
+.heading h1{color:#173B78}.heading p,.heading small,.status,.legend,.rules{color:#34445C}.heading small{color:#2456A6}
+.panel,.rules,.player{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 12px 30px rgba(23,59,120,.08)}
+.board{border:4px solid #D9E4F2;box-shadow:0 14px 34px rgba(23,59,120,.12)}
+.dice{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+button{background:#2456A6;color:#FFFFFF}button:hover{background:#173B78}
+.player{color:#34445C}.player.active{outline:2px solid #39C6E8;background:#EDF5FF!important;color:#173B78}
+.restart{background:#DCEBFF!important;color:#173B78}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(49,95,196,.18),transparent 34%),radial-gradient(ellipse at 92% 70%,rgba(119,124,255,.10),transparent 30%),#0C1020;color:#F4F6FF}
+header,main{position:relative;z-index:1}
+a{color:#527CFF}
+.logo{color:#F4F6FF}.logo span{color:#777CFF}
+.heading h1{color:#F4F6FF}.heading small{color:#39C6E8}.heading p,.status,.legend,.rules{color:#AAB5D0}
+.panel,.rules,.player{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.board{border-color:#2C3B60;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.dice{background:#F4F6FF;color:#131C35;border:1px solid #2C3B60}
+button{background:#315FC4;color:#F4F6FF;transition:background .2s,box-shadow .2s,transform .2s}
+button:hover{background:#527CFF;box-shadow:0 0 16px rgba(82,124,255,.24);filter:none}
+.player{color:#AAB5D0}.player.active{outline:2px solid #777CFF;background:#26375E!important;color:#F4F6FF}
+.restart{background:#2C3B60;color:#F4F6FF}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="/" class="logo">Quiz<span>Point.</span></a>
+<a href="/">← All Games</a>
+</header>
+
+<main>
+
+<div class="heading">
+<small>CLASSIC BOARD GAME</small>
+<h1>🐍 Snake & Ladder 🪜</h1>
+<p>Roll the dice, climb the ladders and avoid the snakes!</p>
+</div>
+
+<div class="layout">
+
+<section class="panel">
+
+<div class="board-wrap">
+<div class="board" id="board"></div>
+</div>
+
+<div class="legend">
+<span>🔴 Player 1</span>
+<span>🔵 Player 2</span>
+<span>🐍 Snake</span>
+<span>🪜 Ladder</span>
+</div>
+
+<div class="controls">
+<div class="dice" id="dice">🎲</div>
+<div class="status" id="status">Player 1's turn — Roll the dice!</div>
+<button id="rollBtn" onclick="rollDice()">🎲 Roll Dice</button>
+</div>
+
+</section>
+
+<aside class="panel">
+
+<h3 style="margin-bottom:18px">🏆 Players</h3>
+
+<div class="player active" id="p1">
+<span class="dot red"></span>
+Player 1
+<strong id="pos1" style="margin-left:auto">Start</strong>
+</div>
+
+<div class="player" id="p2">
+<span class="dot cyan"></span>
+Player 2
+<strong id="pos2" style="margin-left:auto">Start</strong>
+</div>
+
+<div class="rules">
+<strong style="color:white">🎮 How to play</strong><br>
+• Roll the dice to move.<br>
+• Climb ladders to move up.<br>
+• Snakes take you down.<br>
+• Reach exactly 100 to win.<br>
+• Rolling a 6 gives another turn.
+</div>
+
+<button class="restart" onclick="resetGame()">↻ Restart Game</button>
+
+</aside>
+</div>
+</main>
+
+<script>
+
+const snakes={
+17:7,
+54:34,
+62:19,
+87:24,
+95:75,
+99:78
+};
+
+const ladders={
+4:14,
+9:31,
+20:38,
+28:84,
+40:59,
+51:67,
+63:81,
+71:91
+};
+
+let positions=[0,0];
+let turn=0;
+let finished=false;
+
+const board=document.getElementById("board");
+
+function coordinates(n){
+const row=Math.floor((n-1)/10);
+const offset=(n-1)%10;
+const col=row%2===0?offset:9-offset;
+
+return{
+x:(col+.5)*100,
+y:(9-row+.5)*100
+};
+}
+
+function createBoard(){
+
+board.innerHTML="";
+
+for(let row=9;row>=0;row--){
+
+let nums=Array.from({length:10},(_,i)=>row*10+i+1);
+
+if(row%2===1)nums.reverse();
+
+nums.forEach(n=>{
+
+const cell=document.createElement("div");
+cell.className="cell";
+cell.id="cell"+n;
+cell.textContent=n;
+
+if(n===1)cell.classList.add("start");
+if(n===100)cell.classList.add("finish");
+
+board.appendChild(cell);
+
+});
+
+}
+
+drawSnakesAndLadders();
+renderTokens();
+
+}
+
+function drawSnakesAndLadders(){
+
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
+svg.setAttribute("viewBox","0 0 1000 1000");
+svg.setAttribute("class","overlay");
+
+function add(tag,attrs){
+
+const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+
+Object.entries(attrs).forEach(([k,v])=>{
+el.setAttribute(k,v);
+});
+
+svg.appendChild(el);
+return el;
+
+}
+
+// LADDERS
+
+Object.entries(ladders).forEach(([start,end])=>{
+
+const a=coordinates(Number(start));
+const b=coordinates(Number(end));
+
+const dx=b.x-a.x;
+const dy=b.y-a.y;
+const len=Math.hypot(dx,dy);
+
+const px=-dy/len*17;
+const py=dx/len*17;
+
+[-1,1].forEach(side=>{
+
+add("line",{
+x1:a.x+px*side,
+y1:a.y+py*side,
+x2:b.x+px*side,
+y2:b.y+py*side,
+stroke:"#59351d",
+"stroke-width":16,
+"stroke-linecap":"round"
+});
+
+add("line",{
+x1:a.x+px*side,
+y1:a.y+py*side,
+x2:b.x+px*side,
+y2:b.y+py*side,
+stroke:"#e8a33e",
+"stroke-width":9,
+"stroke-linecap":"round"
+});
+
+});
+
+for(let t=.12;t<.95;t+=.14){
+
+const x=a.x+dx*t;
+const y=a.y+dy*t;
+
+add("line",{
+x1:x+px,y1:y+py,
+x2:x-px,y2:y-py,
+stroke:"#59351d",
+"stroke-width":13,
+"stroke-linecap":"round"
+});
+
+add("line",{
+x1:x+px,y1:y+py,
+x2:x-px,y2:y-py,
+stroke:"#ffe5a0",
+"stroke-width":6,
+"stroke-linecap":"round"
+});
+
+}
+
+});
+
+// SNAKES
+
+const colors=[
+{body:"#239b45",light:"#8be9a0",dark:"#105b2b"},
+{body:"#e83e56",light:"#ffb0b8",dark:"#941d35"},
+{body:"#8b5cf6",light:"#d4baff",dark:"#542b9b"},
+{body:"#e87924",light:"#ffd09a",dark:"#94400f"},
+{body:"#168db5",light:"#9be8fa",dark:"#07516e"},
+{body:"#d946a2",light:"#ffc1e6",dark:"#87245e"}
+];
+
+Object.entries(snakes).forEach(([start,end],index)=>{
+
+const a=coordinates(Number(start));
+const b=coordinates(Number(end));
+
+const color=colors[index%colors.length];
+const bend=index%2===0?1:-1;
+
+const dx=b.x-a.x;
+const dy=b.y-a.y;
+
+// Natural S-shaped body
+const c1x=a.x+dx*.25+bend*120;
+const c1y=a.y+dy*.25-bend*35;
+const c2x=a.x+dx*.75-bend*120;
+const c2y=a.y+dy*.75+bend*35;
+
+const path=
+`M ${a.x} ${a.y}
+C ${c1x} ${c1y},
+${c2x} ${c2y},
+${b.x} ${b.y}`;
+
+// Body outline
+add("path",{
+d:path,
+fill:"none",
+stroke:color.dark,
+"stroke-width":39,
+"stroke-linecap":"round"
+});
+
+// Body colour
+add("path",{
+d:path,
+fill:"none",
+stroke:color.body,
+"stroke-width":29,
+"stroke-linecap":"round"
+});
+
+// Belly pattern
+add("path",{
+d:path,
+fill:"none",
+stroke:color.light,
+"stroke-width":9,
+"stroke-dasharray":"13 12",
+"stroke-linecap":"round"
+});
+
+// Decorative scales
+for(let t=.12;t<.90;t+=.13){
+
+const x=a.x+dx*t;
+const y=a.y+dy*t;
+
+add("circle",{
+cx:x,
+cy:y,
+r:5,
+fill:color.light,
+stroke:color.dark,
+"stroke-width":2
+});
+
+}
+
+// Snake head
+add("ellipse",{
+cx:a.x,
+cy:a.y,
+rx:25,
+ry:21,
+fill:color.body,
+stroke:color.dark,
+"stroke-width":5
+});
+
+// Eyes
+add("circle",{
+cx:a.x-9,
+cy:a.y-6,
+r:7,
+fill:"white"
+});
+
+add("circle",{
+cx:a.x+9,
+cy:a.y-6,
+r:7,
+fill:"white"
+});
+
+add("circle",{
+cx:a.x-8,
+cy:a.y-6,
+r:3,
+fill:"#111827"
+});
+
+add("circle",{
+cx:a.x+10,
+cy:a.y-6,
+r:3,
+fill:"#111827"
+});
+
+// Nostrils
+add("circle",{
+cx:a.x-5,
+cy:a.y+8,
+r:2,
+fill:color.dark
+});
+
+add("circle",{
+cx:a.x+5,
+cy:a.y+8,
+r:2,
+fill:color.dark
+});
+
+// Forked tongue
+add("path",{
+d:`M ${a.x} ${a.y+18}
+l 0 13
+m 0 -4 l -7 8
+m 7 -8 l 7 8`,
+fill:"none",
+stroke:"#ff477e",
+"stroke-width":4,
+"stroke-linecap":"round",
+"stroke-linejoin":"round"
+});
+
+});
+
+board.appendChild(svg);
+
+}
+
+function renderTokens(){
+
+document.querySelectorAll(".tokens").forEach(el=>el.remove());
+
+positions.forEach((pos,i)=>{
+
+if(pos>0){
+
+const container=document.createElement("div");
+container.className="tokens";
+
+const token=document.createElement("span");
+token.className="token "+(i===0?"red":"cyan");
+
+container.appendChild(token);
+
+document.getElementById("cell"+pos).appendChild(container);
+
+}
+
+});
+
+document.getElementById("pos1").textContent=positions[0]||"Start";
+document.getElementById("pos2").textContent=positions[1]||"Start";
+
+document.getElementById("p1").classList.toggle("active",turn===0&&!finished);
+document.getElementById("p2").classList.toggle("active",turn===1&&!finished);
+
+}
+
+function rollDice(){
+
+if(finished)return;
+
+const roll=Math.floor(Math.random()*6)+1;
+
+const diceFaces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+
+document.getElementById("dice").textContent=diceFaces[roll-1];
+
+const name="Player "+(turn+1);
+const next=positions[turn]+roll;
+
+if(next>100){
+
+document.getElementById("status").textContent=
+name+" rolled "+roll+". Exact roll needed to reach 100!";
+
+turn=1-turn;
+renderTokens();
+return;
+
+}
+
+positions[turn]=next;
+
+let message=name+" rolled "+roll+" and reached "+next+".";
+
+if(snakes[next]){
+
+positions[turn]=snakes[next];
+
+message+=" 🐍 Snake! Slid down to "+positions[turn]+".";
+
+}else if(ladders[next]){
+
+positions[turn]=ladders[next];
+
+message+=" 🪜 Ladder! Climbed to "+positions[turn]+".";
+
+}
+
+if(positions[turn]===100){
+
+finished=true;
+
+message="🎉 "+name+" wins the game!";
+
+document.getElementById("rollBtn").disabled=true;
+
+}else if(roll===6){
+
+message+=" Extra turn!";
+
+}else{
+
+turn=1-turn;
+
+}
+
+document.getElementById("status").textContent=message;
+
+renderTokens();
+
+}
+
+function resetGame(){
+
+positions=[0,0];
+turn=0;
+finished=false;
+
+document.getElementById("dice").textContent="🎲";
+
+document.getElementById("status").textContent=
+"Player 1's turn — Roll the dice!";
+
+document.getElementById("rollBtn").disabled=false;
+
+renderTokens();
+
+}
+
+createBoard();
+
+</script>
+
+</body>
+</html>

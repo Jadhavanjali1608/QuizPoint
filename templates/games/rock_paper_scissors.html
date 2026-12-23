@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors | QuizPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#0c1020;color:#fff;min-height:100vh;padding:24px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#9295ff}
+.back{background:#191e35;color:#c5c7d8;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:13px}
+.container{max-width:950px;margin:45px auto}
+.heading{text-align:center;margin-bottom:30px}
+.heading h1{font-size:37px;font-weight:800}
+.heading p{font-size:14px;color:#9299b5;margin-top:10px}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:25px}
+.score{background:#151a30;border:1px solid #252c49;border-radius:16px;text-align:center;padding:17px}
+.score span{display:block;color:#9da5c3;font-size:12px;margin-bottom:8px}
+.score strong{font-size:29px}
+.score:nth-child(1) strong{color:#7eabff}
+.score:nth-child(2) strong{color:#ff9bce}
+.score:nth-child(3) strong{color:#55dcb4}
+.game-card{background:#151a30;border:1px solid #252c49;border-radius:22px;padding:28px}
+.battle-title{text-align:center;color:#aeb6d3;font-size:13px;margin-bottom:25px}
+.battle{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;gap:15px}
+.player{text-align:center}
+.player-name{font-size:13px;color:#aab1ce;margin-bottom:18px;font-weight:600}
+.choice-display{
+ width:145px;height:145px;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ border-radius:25px;background:#202641;border:1px solid #343d61;
+ font-size:72px;transition:transform .25s;
+}
+.choice-display.pop{animation:pop .4s ease}
+@keyframes pop{50%{transform:scale(1.12)}}
+.vs{text-align:center;font-size:22px;font-weight:800;color:#777cff}
+.result{text-align:center;margin:27px 0 22px;min-height:45px}
+.result strong{font-size:20px;display:block;margin-bottom:6px}
+.result span{font-size:12px;color:#9da5c3}
+.choices-title{text-align:center;color:#aeb6d3;font-size:13px;margin-bottom:15px}
+.choices{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.choice-btn{
+ width:105px;height:105px;border-radius:18px;
+ border:1px solid #343d61;background:#202641;color:white;
+ cursor:pointer;transition:.2s;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:7px;
+}
+.choice-btn .emoji{font-size:39px}
+.choice-btn span:last-child{font-size:11px;font-weight:700;color:#b8c0dc}
+.choice-btn:hover{transform:translateY(-6px);background:#30385d;border-color:#858aff}
+.choice-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.bottom-actions{display:flex;justify-content:center;margin-top:25px}
+.reset{border:0;background:#777cff;color:#fff;padding:13px 23px;border-radius:11px;font-weight:700;cursor:pointer}
+.hint{text-align:center;color:#77809f;font-size:11px;margin-top:17px}
+body{background:#F1F5FB;color:#263449}
+.back{background:#FFFFFF;color:#173B78;border:1px solid #DCE3EF}
+.logo{color:#173B78}
+.heading p,.battle-title,.player-name,.result span,.choices-title,.choice-btn span:last-child,.hint{color:#64748B}
+.score,.game-card{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.score span{color:#64748B}
+.score:nth-child(1) strong,.vs{color:#3978D5}
+.score:nth-child(2) strong,.score:nth-child(3) strong{color:#173B78}
+.choice-display,.choice-btn{background:#FFFFFF;border-color:#CBD5E1;color:#263449}
+.choice-btn:hover{background:#DCE8F8;border-color:#3978D5}
+.reset{background:#173B78;color:#FFFFFF}
+.reset:hover{background:#2855A0}
+@media(max-width:600px){
+ body{padding:16px}.container{margin:30px auto}
+ .heading h1{font-size:29px}.game-card{padding:17px}
+ .choice-display{width:105px;height:105px;font-size:53px;border-radius:18px}
+ .battle{grid-template-columns:1fr 40px 1fr;gap:7px}
+ .choice-btn{width:85px;height:90px}
+ .choice-btn .emoji{font-size:32px}
+}
+body{background:#111827;color:#F8FAFC}
+.back{background:#202B46;color:#CBD5E1;border:1px solid #374151}
+.logo{color:#7957FF}
+.heading p,.battle-title,.player-name,.result span,.choices-title,.choice-btn span:last-child,.hint{color:#CBD5E1}
+.score,.game-card{background:#202B46;border-color:#374151}
+.score span{color:#CBD5E1}
+.score:nth-child(1) strong,.vs{color:#22D3EE}
+.score:nth-child(2) strong{color:#F5B942}
+.score:nth-child(3) strong{color:#7957FF}
+.choice-display,.choice-btn{background:#111827;border-color:#374151;color:#F8FAFC}
+.choice-btn:hover{background:#202B46;border-color:#7957FF}
+.reset{background:#7957FF;color:#F8FAFC}
+.reset:hover{background:#6543E8}
+body{
+background:
+radial-gradient(circle at 50% 34%,rgba(57,198,232,.12),transparent 28%),
+linear-gradient(135deg,#EDF5FF,#F7FAFF 48%,#DCEBFF);
+color:#34445C;
+}
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:32%;z-index:-1;pointer-events:none}body::before{left:0;background:linear-gradient(135deg,rgba(36,86,166,.055),transparent)}body::after{right:0;background:linear-gradient(225deg,rgba(36,86,166,.055),transparent)}
+.container,nav{position:relative;z-index:1}.logo{color:#173B78}.back{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+.heading h1{color:#173B78}.heading p,.battle-title,.player-name,.result span,.choices-title,.choice-btn span:last-child,.hint{color:#34445C}
+.score,.game-card{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.score span{color:#34445C}.score:nth-child(1) strong,.vs{color:#2456A6}.score:nth-child(2) strong,.score:nth-child(3) strong{color:#173B78}
+.choice-display,.choice-btn{background:#FFFFFF!important;border:1px solid #D9E4F2!important;color:#173B78!important;box-shadow:0 8px 18px rgba(23,59,120,.07)}
+.choice-btn:hover{background:#DCEBFF!important;border-color:#39C6E8!important}.reset{background:#2456A6!important;color:#FFFFFF!important}.reset:hover{background:#173B78!important}
+body{
+background:
+radial-gradient(circle at 50% 35%,rgba(57,120,213,.20),transparent 28%),
+linear-gradient(135deg,#EDF5FF,#FFFFFF 48%,#DCE8F8);
+}
+body::before,body::after{
+content:"";position:fixed;top:0;bottom:0;width:34%;pointer-events:none;z-index:-1;
+border-top:1px solid rgba(57,120,213,.10);border-bottom:1px solid rgba(57,120,213,.10);
+}
+body::before{left:0;background:linear-gradient(135deg,rgba(57,120,213,.07),transparent)}
+body::after{right:0;background:linear-gradient(225deg,rgba(23,59,120,.07),transparent)}
+.container,nav{position:relative;z-index:1}
+.score,.game-card{background:rgba(255,255,255,.96);box-shadow:0 14px 34px rgba(23,59,120,.10)}
+.game-card{animation:gameEnter .65s ease both}
+.choice-display{box-shadow:0 10px 24px rgba(23,59,120,.10)}
+.choice-btn{box-shadow:0 8px 18px rgba(23,59,120,.08)}
+.choice-btn:hover{box-shadow:0 12px 24px rgba(57,120,213,.18)}
+.reset{background:linear-gradient(135deg,#173B78,#3978D5)}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{background:radial-gradient(ellipse at 50% 12%,rgba(49,95,196,.18),transparent 32%),radial-gradient(ellipse at 88% 85%,rgba(119,124,255,.09),transparent 28%),#0C1020;color:#F4F6FF}
+nav,.container{position:relative;z-index:1}
+.logo{color:#F4F6FF}.back{background:#131C35;color:#AAB5D0;border:1px solid #2C3B60}
+.back:hover{background:#1B2745;border-color:#527CFF}
+.heading h1{color:#F4F6FF}.heading p,.battle-title,.player-name,.result span,.choices-title,.choice-btn span:last-child,.hint{color:#AAB5D0}
+.score,.game-card{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.score span{color:#AAB5D0}.score:nth-child(1) strong,.vs{color:#527CFF}.score:nth-child(2) strong,.score:nth-child(3) strong{color:#777CFF}
+.choice-display,.choice-btn{background:#131C35!important;border:1px solid #2C3B60!important;color:#F4F6FF!important;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.choice-display{box-shadow:0 9px 22px rgba(0,0,0,.18)}
+.choice-btn:nth-child(1){background:#19294B!important}.choice-btn:nth-child(2){background:#1B2745!important}.choice-btn:nth-child(3){background:#232447!important}
+.choice-btn:hover{background:#26375E!important;border-color:#777CFF!important;box-shadow:0 0 18px rgba(119,124,255,.2)}
+.reset{background:#315FC4!important;color:#F4F6FF!important;transition:background .2s,box-shadow .2s,transform .2s}
+.reset:hover{background:#527CFF!important;box-shadow:0 0 16px rgba(82,124,255,.24)}
+</style>
+</head>
+<body>
+<nav>
+ <div class="logo">QuizPoint.</div>
+ <a href="/dashboard" class="back">← Back to Games</a>
+</nav>
+
+<main class="container">
+ <header class="heading">
+  <h1>Rock Paper Scissors</h1>
+  <p>Choose your move. Challenge the computer. Win the round!</p>
+ </header>
+
+ <section class="scoreboard">
+  <div class="score"><span>YOU</span><strong id="playerScore">0</strong></div>
+  <div class="score"><span>DRAWS</span><strong id="drawScore">0</strong></div>
+  <div class="score"><span>COMPUTER</span><strong id="computerScore">0</strong></div>
+ </section>
+
+ <section class="game-card">
+  <div class="battle-title">MAKE YOUR MOVE AND SEE WHO WINS</div>
+
+  <div class="battle">
+   <div class="player">
+    <div class="player-name">YOU</div>
+    <div class="choice-display" id="playerChoice">❔</div>
+   </div>
+   <div class="vs">VS</div>
+   <div class="player">
+    <div class="player-name">COMPUTER</div>
+    <div class="choice-display" id="computerChoice">❔</div>
+   </div>
+  </div>
+
+  <div class="result" id="result">
+   <strong>Ready to play?</strong>
+   <span>Select rock, paper or scissors below.</span>
+  </div>
+
+  <div class="choices-title">SELECT YOUR MOVE</div>
+  <div class="choices">
+   <button class="choice-btn" onclick="play('rock')">
+    <span class="emoji">✊</span><span>ROCK</span>
+   </button>
+   <button class="choice-btn" onclick="play('paper')">
+    <span class="emoji">✋</span><span>PAPER</span>
+   </button>
+   <button class="choice-btn" onclick="play('scissors')">
+    <span class="emoji">✌️</span><span>SCISSORS</span>
+   </button>
+  </div>
+
+  <div class="bottom-actions">
+   <button class="reset" onclick="resetGame()">↻ Reset Score</button>
+  </div>
+  <div class="hint">Rock beats Scissors · Scissors beats Paper · Paper beats Rock</div>
+ </section>
+</main>
+
+<script>
+const emojis={rock:"✊",paper:"✋",scissors:"✌️"};
+let playerScore=0,computerScore=0,drawScore=0;
+
+function play(player){
+ const options=["rock","paper","scissors"];
+ const computer=options[Math.floor(Math.random()*3)];
+
+ document.getElementById("playerChoice").textContent=emojis[player];
+ document.getElementById("computerChoice").textContent=emojis[computer];
+
+ document.querySelectorAll(".choice-display").forEach(el=>{
+  el.classList.remove("pop");
+  void el.offsetWidth;
+  el.classList.add("pop");
+ });
+
+ let title="",description="";
+
+ if(player===computer){
+  drawScore++;
+  title="🤝 It's a Draw!";
+  description="Both selected "+player+". Try another round!";
+ }else if(
+  (player==="rock"&&computer==="scissors")||
+  (player==="paper"&&computer==="rock")||
+  (player==="scissors"&&computer==="paper")
+ ){
+  playerScore++;
+  title="🎉 You Win!";
+  description=player+" beats "+computer+". Great move!";
+ }else{
+  computerScore++;
+  title="💻 Computer Wins!";
+  description=computer+" beats "+player+". Try again!";
+ }
+
+ document.getElementById("result").innerHTML=
+  "<strong>"+title+"</strong><span>"+description+"</span>";
+
+ updateScores();
+}
+
+function updateScores(){
+ document.getElementById("playerScore").textContent=playerScore;
+ document.getElementById("computerScore").textContent=computerScore;
+ document.getElementById("drawScore").textContent=drawScore;
+}
+
+function resetGame(){
+ playerScore=0;
+ computerScore=0;
+ drawScore=0;
+ updateScores();
+ document.getElementById("playerChoice").textContent="❔";
+ document.getElementById("computerChoice").textContent="❔";
+ document.getElementById("result").innerHTML=
+  "<strong>Ready to play?</strong><span>Select rock, paper or scissors below.</span>";
+}
+</script>
+</body>
+</html>

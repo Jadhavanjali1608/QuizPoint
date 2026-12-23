@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizPoint | Games Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f5f8;
+            color: #202638;
+        }
+
+        header {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e6e8ee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #263c79;
+        }
+
+        .logo span {
+            color: #efa844;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .welcome-user {
+            font-size: 13px;
+            color: #606779;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #b14d4d;
+            border: 1px solid #ead1d1;
+            padding: 9px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #fff1f1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 42px 24px 65px;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #7b8291;
+            font-size: 14px;
+        }
+
+        .banner {
+            background: #263c79;
+            color: white;
+            border-radius: 9px;
+            padding: 30px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 38px;
+        }
+
+        .banner h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            color: #dce2f2;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .banner-icon {
+            font-size: 65px;
+            padding-right: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #888f9e;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            background: white;
+            border: 1px solid #e6e8ee;
+            border-radius: 9px;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(30, 40, 70, .09);
+        }
+
+        .game-image {
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eef0f7;
+            font-size: 55px;
+        }
+
+        .game-card:nth-child(2) .game-image,
+        .game-card:nth-child(5) .game-image {
+            background: #f8f0e6;
+        }
+
+        .game-card:nth-child(3) .game-image,
+        .game-card:nth-child(7) .game-image {
+            background: #eaf3ed;
+        }
+
+        .game-card:nth-child(4) .game-image,
+        .game-card:nth-child(8) .game-image {
+            background: #f1edf8;
+        }
+
+        .game-content {
+            padding: 17px;
+        }
+
+        .game-content h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .game-content p {
+            font-size: 12px;
+            color: #858b98;
+            line-height: 1.6;
+            min-height: 39px;
+        }
+
+        .play-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 14px;
+            padding: 11px;
+            background: #263c79;
+            color: white;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .play-button:hover {
+            background: #192b5e;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e6e8ee;
+            text-align: center;
+            padding: 22px;
+            color: #9298a4;
+            font-size: 11px;
+        }
+
+        @media(max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            header {
+                padding: 0 16px;
+            }
+
+            .welcome-user {
+                display: none;
+            }
+
+            .container {
+                padding: 30px 16px;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .banner {
+                padding: 23px;
+            }
+
+            .banner-icon {
+                font-size: 42px;
+                padding: 0;
+            }
+
+            .banner h2 {
+                font-size: 18px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Original navy QuizPoint identity with polished game artwork. */
+        body {
+            position: relative;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 10% 12%, rgba(49,95,196,.18), transparent 34%),
+                radial-gradient(ellipse at 92% 70%, rgba(119,124,255,.10), transparent 30%),
+                #0C1020;
+            color: #F4F6FF;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 460px;
+            height: 460px;
+            top: -240px;
+            right: -170px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(82,124,255,.20), rgba(82,124,255,0) 70%);
+            animation: navyGlow 11s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            inset: 0;
+            opacity: .14;
+            background-image: radial-gradient(rgba(170,181,208,.42) .7px, transparent .7px);
+            background-size: 34px 34px;
+            mask-image: linear-gradient(to bottom, #000, transparent 76%);
+        }
+
+        header,
+        footer,
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(19,28,53,.88);
+            border-bottom: 1px solid rgba(170,181,208,.12);
+            box-shadow: 0 8px 26px rgba(0,0,0,.16);
+            backdrop-filter: blur(14px);
+        }
+
+        .logo { color: #F4F6FF; letter-spacing: -.7px; }
+        .logo span { color: #777CFF; }
+        .welcome-user { color: #AAB5D0; }
+        .logout {
+            color: #DCE4FF;
+            border-color: rgba(119,124,255,.40);
+            border-radius: 8px;
+            transition: background .22s ease, border-color .22s ease, transform .22s ease;
+        }
+        .logout:hover {
+            background: rgba(119,124,255,.16);
+            border-color: #777CFF;
+            transform: translateY(-1px);
+        }
+
+        .container { max-width: 1320px; }
+        .welcome-section { animation: navyRise .65s ease both; }
+        .welcome-section h1 { color: #F4F6FF; letter-spacing: -.7px; }
+        .welcome-section p { color: #AAB5D0; }
+
+        .banner {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            border: 1px solid rgba(119,124,255,.24);
+            border-radius: 16px;
+            background: linear-gradient(118deg, #131C35 0%, #1B2C58 52%, #315FC4 100%);
+            box-shadow: 0 18px 42px rgba(16,35,86,.32), inset 0 1px 0 rgba(255,255,255,.06);
+            animation: navyRise .75s .08s ease both;
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 280px;
+            height: 280px;
+            right: 5%;
+            top: -155px;
+            border: 1px solid rgba(220,228,255,.16);
+            border-radius: 50%;
+            box-shadow: 0 0 0 34px rgba(220,228,255,.035), 0 0 0 68px rgba(220,228,255,.025);
+        }
+        .banner h2 { color: #F4F6FF; font-size: 25px; letter-spacing: -.4px; }
+        .banner p { color: #C4CEE6; }
+        .banner-icon {
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 10px 20px rgba(4,12,34,.34));
+            animation: iconDrift 5s ease-in-out infinite;
+        }
+
+        .section-title { margin-bottom: 22px; animation: navyRise .7s .12s ease both; }
+        .section-title h2 { color: #F4F6FF; font-size: 22px; letter-spacing: -.3px; }
+        .section-title span {
+            color: #AAB5D0;
+            padding: 8px 13px;
+            background: rgba(19,28,53,.78);
+            border: 1px solid rgba(170,181,208,.13);
+            border-radius: 999px;
+        }
+        .games-grid { gap: 20px; }
+        .game-card {
+            background: linear-gradient(155deg, rgba(25,37,69,.98), rgba(16,25,48,.98));
+            border: 1px solid rgba(170,181,208,.14);
+            border-radius: 15px;
+            box-shadow: 0 10px 26px rgba(0,0,0,.20);
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+            animation: navyRise .65s ease both;
+        }
+        .game-card:nth-child(1){animation-delay:.06s}
+        .game-card:nth-child(2){animation-delay:.11s}
+        .game-card:nth-child(3){animation-delay:.16s}
+        .game-card:nth-child(4){animation-delay:.21s}
+        .game-card:nth-child(5){animation-delay:.26s}
+        .game-card:nth-child(6){animation-delay:.31s}
+        .game-card:nth-child(7){animation-delay:.36s}
+        .game-card:nth-child(8){animation-delay:.41s}
+        .game-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(82,124,255,.58);
+            box-shadow: 0 18px 38px rgba(31,74,175,.22), 0 0 20px rgba(119,124,255,.08);
+        }
+        .game-image {
+            height: 174px;
+            display: block;
+            position: relative;
+            overflow: hidden;
+            background: #131C35;
+            border-bottom: 1px solid rgba(170,181,208,.12);
+            font-size: 0;
+        }
+        .game-image::after {
+            content: "";
+            position: absolute;
+            inset: 50% 0 0;
+            background: linear-gradient(transparent, rgba(12,16,32,.34));
+            pointer-events: none;
+        }
+        .game-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+        }
+        .game-card:hover .game-image img {
+            transform: scale(1.055);
+            filter: saturate(1.08) brightness(1.06);
+        }
+        .game-content { padding: 17px 18px 18px; }
+        .game-content h3 { color: #F4F6FF; font-size: 15px; margin-bottom: 8px; }
+        .game-content p { color: #AAB5D0; min-height: 39px; }
+        .play-button {
+            margin-top: 15px;
+            padding: 11px 12px;
+            color: #F4F6FF;
+            background: linear-gradient(105deg, #315FC4, #527CFF);
+            border: 1px solid rgba(160,184,255,.16);
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(36,78,180,.20);
+            transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+        }
+        .play-button:hover {
+            background: linear-gradient(105deg, #527CFF, #777CFF);
+            box-shadow: 0 9px 20px rgba(82,124,255,.27);
+            transform: translateY(-1px);
+        }
+        footer {
+            color: #AAB5D0;
+            background: rgba(12,16,32,.82);
+            border-top: 1px solid rgba(170,181,208,.12);
+        }
+
+        @keyframes navyRise {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes navyGlow {
+            from { transform: translate3d(0,0,0) scale(.96); opacity: .7; }
+            to { transform: translate3d(-18px,22px,0) scale(1.04); opacity: 1; }
+        }
+        @keyframes iconDrift {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @media(max-width: 900px) {
+            .game-image { height: 165px; }
+        }
+        @media(max-width: 550px) {
+            .banner { background: linear-gradient(135deg,#131C35,#315FC4); }
+            .banner h2 { font-size: 20px; }
+            .game-image { height: 190px; }
+        }
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Quiz<span>Point</span></div>
+
+    <div class="header-right">
+        <span class="welcome-user">
+            Welcome, {{ session.get('username', 'Player') }}
+        </span>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Hello, {{ session.get('username', 'Player') }}!</h1>
+        <p>Your gaming space is ready. Choose a game and start playing.</p>
+    </section>
+
+    <section class="banner">
+        <div>
+            <h2>What would you like to play today?</h2>
+            <p>Discover classic games, solve puzzles and challenge yourself.<br>
+               Pick your favourite and enjoy the experience.</p>
+        </div>
+        <div class="banner-icon">🎮</div>
+    </section>
+
+    <section id="games">
+        <div class="section-title">
+            <h2>All Games</h2>
+            <span>8 games available</span>
+        </div>
+
+        <div class="games-grid">
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/snake-ladder-art.svg') }}" alt="Illustrated Snake and Ladder board"></div>
+                <div class="game-content">
+                    <h3>Snake & Ladder</h3>
+                    <p>Roll the dice, climb ladders and avoid snakes.</p>
+                    <a href="{{ url_for('game', game_name='snake_ladder') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/tic-tac-toe-art.svg') }}" alt="Tic Tac Toe grid illustration"></div>
+                <div class="game-content">
+                    <h3>Tic Tac Toe</h3>
+                    <p>Make your moves and get three symbols in a row.</p>
+                    <a href="{{ url_for('game', game_name='tic_tac_toe') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/jigsaw-art.svg') }}" alt="Jigsaw puzzle piece illustration"></div>
+                <div class="game-content">
+                    <h3>Jigsaw Puzzle</h3>
+                    <p>Arrange the pieces to complete the picture.</p>
+                    <a href="{{ url_for('game', game_name='jigsaw') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/image-puzzle-art.svg') }}" alt="Image puzzle landscape illustration"></div>
+                <div class="game-content">
+                    <h3>Image Puzzle</h3>
+                    <p>Put the image tiles in their correct positions.</p>
+                    <a href="{{ url_for('game', game_name='image_puzzle') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/ludo-art.svg') }}" alt="Ludo board illustration"></div>
+                <div class="game-content">
+                    <h3>Ludo</h3>
+                    <p>Move your tokens and race to your home.</p>
+                    <a href="{{ url_for('game', game_name='ludo') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/memory-match-art.svg') }}" alt="Memory match cards illustration"></div>
+                <div class="game-content">
+                    <h3>Memory Match</h3>
+                    <p>Find matching pairs and test your memory.</p>
+                    <a href="{{ url_for('game', game_name='memory_match') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/whack-a-mole-art.svg') }}" alt="Arcade target and mallet illustration"></div>
+                <div class="game-content">
+                    <h3>Whack-a-Mole</h3>
+                    <p>Hit the appearing targets before time runs out.</p>
+                    <a href="{{ url_for('game', game_name='whack_mole') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+            <article class="game-card">
+                <div class="game-image"><img src="{{ url_for('static', filename='images/rock-paper-scissors-art.svg') }}" alt="Versus battle illustration"></div>
+                <div class="game-content">
+                    <h3>Rock Paper Scissors</h3>
+                    <p>Choose your move and challenge the computer.</p>
+                    <a href="{{ url_for('game', game_name='rock_paper_scissors') }}" class="play-button">Play Now →</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 QuizPoint | Games, challenges and entertainment.
+</footer>
+
+</body>
+</html>

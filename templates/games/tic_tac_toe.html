@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe | QuizPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Inter,sans-serif;
+    background:#0c1020;
+    color:#fff;
+    min-height:100vh;
+    padding:25px;
+}
+nav{
+    max-width:1100px;margin:auto;
+    display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:25px;font-weight:800;color:#9295ff}
+.back{
+    text-decoration:none;color:#c5c7d8;
+    background:#191e35;padding:11px 18px;
+    border-radius:12px;font-size:13px;
+}
+.container{max-width:950px;margin:45px auto}
+.heading{text-align:center;margin-bottom:30px}
+.heading h1{font-size:38px;font-weight:800}
+.heading p{color:#9299b5;margin-top:10px;font-size:14px}
+.game-layout{
+    display:grid;grid-template-columns:1fr 300px;
+    gap:25px;align-items:start;
+}
+.game-card,.side-card{
+    background:#151a30;border:1px solid #252c49;
+    border-radius:22px;padding:25px;
+}
+.mode-row{
+    display:flex;justify-content:center;gap:10px;
+    margin-bottom:24px;
+}
+.mode-btn{
+    border:1px solid #343b5c;background:#202641;
+    color:#aeb4d0;padding:11px 17px;
+    border-radius:10px;cursor:pointer;font-weight:600;
+}
+.mode-btn.active{background:#777cff;color:white;border-color:#777cff}
+.turn{
+    text-align:center;color:#b9c0dc;
+    font-size:14px;margin-bottom:20px;
+}
+.turn strong{color:#9295ff}
+.board{
+    width:min(100%,390px);aspect-ratio:1;
+    margin:auto;display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.cell{
+    border:1px solid #343b5c;
+    border-radius:17px;background:#202641;
+    color:white;font-size:clamp(38px,7vw,65px);
+    font-weight:800;cursor:pointer;
+    transition:transform .2s,background .2s,border .2s;
+}
+.cell:hover:enabled{background:#2a3152;transform:translateY(-3px)}
+.cell:disabled{cursor:default}
+.cell.x{color:#7eabff}
+.cell.o{color:#ff9bce}
+.cell.winner{
+    background:#303a65;border-color:#9295ff;
+    box-shadow:0 0 22px #777cff55;
+    animation:pulse .7s infinite alternate;
+}
+@keyframes pulse{to{transform:scale(.96);box-shadow:0 0 28px #777cff88}}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:25px}
+.action-btn{
+    border:0;border-radius:11px;padding:13px 22px;
+    font-weight:700;cursor:pointer;font-size:13px;
+}
+.primary{background:#777cff;color:white}
+.secondary{background:#292f4c;color:#dce0f5}
+.side-card{margin-bottom:18px}
+.side-card h3{font-size:15px;margin-bottom:18px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.score{
+    padding:17px 10px;border-radius:14px;
+    background:#202641;text-align:center;
+}
+.score span{display:block;color:#9da5c3;font-size:12px;margin-bottom:8px}
+.score strong{font-size:29px}
+.score.x strong{color:#7eabff}
+.score.o strong{color:#ff9bce}
+.draw-box{
+    margin-top:12px;background:#202641;
+    border-radius:14px;padding:13px;text-align:center;
+}
+.draw-box span{color:#9da5c3;font-size:12px}
+.draw-box strong{display:block;font-size:22px;margin-top:5px}
+.status{
+    margin-top:20px;padding:15px;
+    background:#202641;border-radius:13px;
+    text-align:center;color:#c8cce1;font-size:13px;
+    line-height:1.6;
+}
+.rules{color:#aab1ce;font-size:12px;line-height:1.9}
+.rules li{margin-left:17px}
+body{background:#F1F5FB;color:#263449}
+.back{background:#FFFFFF;color:#173B78;border:1px solid #DCE3EF}
+.logo{color:#173B78}
+.heading p,.rules,.turn,.status{color:#64748B}
+.game-card,.side-card{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.mode-btn{background:#FFFFFF;border-color:#CBD5E1;color:#64748B}
+.mode-btn.active,.primary{background:#173B78;border-color:#173B78;color:#FFFFFF}
+.primary:hover,.mode-btn.active:hover{background:#2855A0}
+.secondary{background:#DCE8F8;color:#173B78}
+.turn strong{color:#3978D5}
+.cell{background:#FFFFFF;border-color:#CBD5E1;color:#263449}
+.cell:hover:enabled{background:#DCE8F8;border-color:#3978D5}
+.cell.x{color:#3978D5}
+.cell.o{color:#173B78}
+.cell.winner{background:#DCE8F8;border-color:#3978D5;box-shadow:0 0 18px rgba(57,120,213,.22)}
+.score,.draw-box,.status{background:#F1F5FB}
+.score span,.draw-box span{color:#64748B}
+.score.x strong{color:#3978D5}
+.score.o strong{color:#173B78}
+body{
+background:
+linear-gradient(rgba(36,86,166,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(36,86,166,.035) 1px,transparent 1px),
+linear-gradient(145deg,#F7FAFF,#EDF5FF 55%,#DCEBFF);
+background-size:36px 36px,36px 36px,100% 100%;
+color:#34445C;
+}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,rgba(57,198,232,.12),transparent 28%);pointer-events:none}
+.container,.heading,nav{position:relative;z-index:1}.logo{color:#173B78}.back{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+.heading h1{color:#173B78}.heading p,.rules,.turn,.status{color:#34445C}
+.game-card,.side-card{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.mode-btn{background:#FFFFFF;border:1px solid #D9E4F2;color:#34445C}.mode-btn.active,.primary{background:#2456A6!important;border-color:#2456A6!important;color:#FFFFFF}
+.secondary{background:#DCEBFF;color:#173B78}.primary:hover,.mode-btn.active:hover{background:#173B78!important}
+.turn strong{color:#2456A6}.cell{background:#FFFFFF;border:1px solid #D9E4F2;color:#173B78}.cell:hover:enabled{background:#DCEBFF;border-color:#39C6E8}.cell.x{color:#2456A6}.cell.o{color:#39C6E8}.cell.winner{background:#EDF5FF;border-color:#39C6E8;box-shadow:0 0 20px rgba(57,198,232,.24)}
+.score,.draw-box,.status{background:#F7FAFF}.score span,.draw-box span{color:#34445C}.score.x strong{color:#2456A6}.score.o strong{color:#173B78}
+@media(max-width:720px){
+    body{padding:18px}
+    .container{margin:35px auto}
+    .heading h1{font-size:30px}
+    .game-layout{grid-template-columns:1fr}
+    .side-card{margin-bottom:0}
+}
+body{background:#111827;color:#F8FAFC}
+.back{background:#202B46;color:#CBD5E1;border:1px solid #374151}
+.logo{color:#7957FF}
+.heading p,.rules,.turn,.status{color:#CBD5E1}
+.game-card,.side-card{background:#202B46;border-color:#374151}
+.mode-btn{background:#111827;border-color:#374151;color:#CBD5E1}
+.mode-btn.active,.primary{background:#7957FF;border-color:#7957FF;color:#F8FAFC}
+.primary:hover,.mode-btn.active:hover{background:#6543E8}
+.secondary{background:#374151;color:#F8FAFC}
+.turn strong{color:#22D3EE}
+.board{background:transparent}
+.cell{background:#111827;border-color:#374151;color:#F8FAFC}
+.cell:hover:enabled{background:#202B46;border-color:#7957FF}
+.cell.x{color:#22D3EE}
+.cell.o{color:#F5B942}
+.cell.winner{background:#202B46;border-color:#7957FF;box-shadow:0 0 22px rgba(121,87,255,.55)}
+.score,.draw-box,.status{background:#111827}
+.score span,.draw-box span{color:#CBD5E1}
+.score.x strong{color:#22D3EE}
+.score.o strong{color:#F5B942}
+body{
+background:
+radial-gradient(circle at 50% 20%,rgba(57,120,213,.20),transparent 28%),
+linear-gradient(145deg,#EAF3FF,#F7FAFF 48%,#DCE8F8);
+}
+body::before{
+content:"";position:fixed;inset:0;
+background-image:linear-gradient(rgba(57,120,213,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,120,213,.05) 1px,transparent 1px);
+background-size:36px 36px;pointer-events:none;
+mask-image:linear-gradient(to bottom,#000,transparent);
+}
+.container,.heading{position:relative}
+.game-card,.side-card{background:rgba(255,255,255,.96);box-shadow:0 16px 38px rgba(23,59,120,.12)}
+.cell{box-shadow:inset 0 0 18px rgba(57,120,213,.04)}
+.cell.winner{box-shadow:0 0 24px rgba(57,120,213,.30)}
+.game-layout{animation:gameEnter .65s ease both}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{background:radial-gradient(ellipse at 50% 12%,rgba(49,95,196,.18),transparent 32%),radial-gradient(ellipse at 88% 82%,rgba(119,124,255,.08),transparent 28%),#0C1020;color:#F4F6FF}
+nav,.container{position:relative;z-index:1}
+.logo{color:#F4F6FF}.back{background:#131C35;color:#AAB5D0;border:1px solid #2C3B60;transition:background .2s,border-color .2s}
+.back:hover{background:#1B2745;border-color:#527CFF}
+.heading h1,.side-card h3{color:#F4F6FF}.heading p,.rules,.turn,.status{color:#AAB5D0}
+.game-card,.side-card{background:#1B2745;border:1px solid #2C3B60;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.mode-btn{background:#131C35;border-color:#2C3B60;color:#AAB5D0;transition:background .2s,border-color .2s,color .2s}
+.mode-btn:hover{border-color:#527CFF;color:#F4F6FF}
+.mode-btn.active,.primary{background:#315FC4;border-color:#527CFF;color:#F4F6FF}
+.primary:hover,.mode-btn.active:hover{background:#527CFF;box-shadow:0 0 16px rgba(82,124,255,.24)}
+.secondary{background:#2C3B60;color:#F4F6FF}
+.turn strong,.score.x strong{color:#527CFF}.score.o strong{color:#777CFF}
+.cell{background:#131C35;border:1px solid #2C3B60;color:#F4F6FF}
+.cell:hover:enabled{background:#1B2745;border-color:#527CFF;box-shadow:0 0 14px rgba(82,124,255,.16)}
+.cell.x{color:#527CFF}.cell.o{color:#777CFF}
+.cell.winner{background:#26375E;border-color:#777CFF;box-shadow:0 0 18px rgba(119,124,255,.28)}
+.score,.draw-box,.status{background:#131C35}
+.score span,.draw-box span{color:#AAB5D0}
+</style>
+</head>
+
+<body>
+<nav>
+    <div class="logo">QuizPoint.</div>
+    <a class="back" href="/dashboard">← Back to Games</a>
+</nav>
+
+<main class="container">
+    <div class="heading">
+        <h1>Tic Tac Toe</h1>
+        <p>Think smart. Make your move. Claim the victory.</p>
+    </div>
+
+    <div class="game-layout">
+        <section class="game-card">
+            <div class="mode-row">
+                <button class="mode-btn active" id="computerMode" onclick="setMode('computer')">Vs Computer</button>
+                <button class="mode-btn" id="friendMode" onclick="setMode('friend')">2 Players</button>
+            </div>
+
+            <div class="turn" id="turnText">Your turn — <strong>Player X</strong></div>
+
+            <div class="board" id="board">
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+            </div>
+
+            <div class="actions">
+                <button class="action-btn primary" onclick="newGame()">↻ New Game</button>
+                <button class="action-btn secondary" onclick="resetScores()">Reset Scores</button>
+            </div>
+        </section>
+
+        <aside>
+            <div class="side-card">
+                <h3>🏆 Match Score</h3>
+                <div class="score-grid">
+                    <div class="score x">
+                        <span>Player X</span>
+                        <strong id="scoreX">0</strong>
+                    </div>
+                    <div class="score o">
+                        <span id="playerOLabel">Computer</span>
+                        <strong id="scoreO">0</strong>
+                    </div>
+                </div>
+                <div class="draw-box">
+                    <span>Draw Matches</span>
+                    <strong id="scoreDraw">0</strong>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h3>Game Status</h3>
+                <div class="status" id="status">The board is ready. Make your first move!</div>
+            </div>
+
+            <div class="side-card">
+                <h3>How to Play</h3>
+                <ul class="rules">
+                    <li>Take turns placing X and O.</li>
+                    <li>Connect three symbols in a row.</li>
+                    <li>Complete a row, column or diagonal to win.</li>
+                    <li>If all cells fill with no winner, it's a draw.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<script>
+const cells = [...document.querySelectorAll(".cell")];
+const turnText = document.getElementById("turnText");
+const statusBox = document.getElementById("status");
+
+let board = Array(9).fill("");
+let currentPlayer = "X";
+let gameOver = false;
+let mode = "computer";
+let scores = {X:0,O:0,draw:0};
+
+const winningLines = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+];
+
+cells.forEach(cell => {
+    cell.addEventListener("click", () => {
+        const index = Number(cell.dataset.index);
+        if(gameOver || board[index] || (mode==="computer" && currentPlayer==="O")) return;
+        makeMove(index);
+    });
+});
+
+function makeMove(index){
+    if(board[index] || gameOver) return;
+
+    board[index] = currentPlayer;
+    renderBoard();
+
+    if(checkResult()) return;
+
+    currentPlayer = currentPlayer==="X" ? "O" : "X";
+    updateTurn();
+
+    if(mode==="computer" && currentPlayer==="O"){
+        cells.forEach(cell=>cell.disabled=true);
+        setTimeout(computerMove,450);
+    }
+}
+
+function renderBoard(){
+    cells.forEach((cell,i)=>{
+        cell.textContent = board[i];
+        cell.className = "cell";
+        if(board[i]) cell.classList.add(board[i].toLowerCase());
+        cell.disabled = gameOver || board[i]!=="" || (mode==="computer" && currentPlayer==="O");
+    });
+}
+
+function getWinningLine(){
+    return winningLines.find(line =>
+        board[line[0]] &&
+        board[line[0]]===board[line[1]] &&
+        board[line[1]]===board[line[2]]
+    );
+}
+
+function checkResult(){
+    const line = getWinningLine();
+
+    if(line){
+        gameOver = true;
+        line.forEach(i=>cells[i].classList.add("winner"));
+        scores[currentPlayer]++;
+        updateScores();
+
+        const winnerName = currentPlayer==="X" ? "Player X" :
+            (mode==="computer" ? "Computer" : "Player O");
+
+        statusBox.textContent = "🎉 " + winnerName + " wins! Great game!";
+        turnText.innerHTML = "<strong>" + winnerName + " wins!</strong>";
+        renderBoard();
+        return true;
+    }
+
+    if(board.every(Boolean)){
+        gameOver = true;
+        scores.draw++;
+        updateScores();
+        statusBox.textContent = "🤝 It's a draw! Both players played well.";
+        turnText.textContent = "Match Draw!";
+        renderBoard();
+        return true;
+    }
+
+    return false;
+}
+
+function computerMove(){
+    if(gameOver || mode!=="computer") return;
+
+    const index = findBestMove();
+    if(index!==-1){
+        board[index] = "O";
+        renderBoard();
+
+        if(checkResult()) return;
+        currentPlayer = "X";
+        updateTurn();
+        renderBoard();
+    }
+}
+
+function findBestMove(){
+    // Win if possible
+    for(let i=0;i<9;i++){
+        if(!board[i]){
+            board[i]="O";
+            if(getWinningLine()){board[i]="";return i;}
+            board[i]="";
+        }
+    }
+
+    // Block the player's winning move
+    for(let i=0;i<9;i++){
+        if(!board[i]){
+            board[i]="X";
+            if(getWinningLine()){board[i]="";return i;}
+            board[i]="";
+        }
+    }
+
+    if(!board[4]) return 4;
+
+    const corners=[0,2,6,8].filter(i=>!board[i]);
+    if(corners.length) return corners[Math.floor(Math.random()*corners.length)];
+
+    const remaining=board.map((v,i)=>v===""?i:-1).filter(i=>i!==-1);
+    return remaining.length ? remaining[Math.floor(Math.random()*remaining.length)] : -1;
+}
+
+function updateTurn(){
+    const name = currentPlayer==="X" ? "Player X" :
+        (mode==="computer" ? "Computer" : "Player O");
+    turnText.innerHTML = "Current turn — <strong>" + name + "</strong>";
+    statusBox.textContent = name + ", it's your turn!";
+}
+
+function updateScores(){
+    document.getElementById("scoreX").textContent=scores.X;
+    document.getElementById("scoreO").textContent=scores.O;
+    document.getElementById("scoreDraw").textContent=scores.draw;
+}
+
+function newGame(){
+    board=Array(9).fill("");
+    currentPlayer="X";
+    gameOver=false;
+    cells.forEach(cell=>{cell.textContent="";cell.className="cell";});
+    updateTurn();
+    statusBox.textContent="New match started. Good luck!";
+    renderBoard();
+}
+
+function resetScores(){
+    scores={X:0,O:0,draw:0};
+    updateScores();
+    newGame();
+    statusBox.textContent="Scores reset. Let's play!";
+}
+
+function setMode(selected){
+    mode=selected;
+    document.getElementById("computerMode").classList.toggle("active",mode==="computer");
+    document.getElementById("friendMode").classList.toggle("active",mode==="friend");
+    document.getElementById("playerOLabel").textContent=mode==="computer"?"Computer":"Player O";
+    newGame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jigsaw Puzzle | QuizPoint</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#10172b;color:white;min-height:100vh;padding:20px}
+header{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+a{text-decoration:none;color:#22d3ee;font-weight:bold}
+.logo{font-size:24px;font-weight:900;color:white}
+.logo span{color:#8b5cf6}
+main{max-width:1100px;margin:35px auto}
+.heading{text-align:center;margin-bottom:28px}
+.heading small{color:#22d3ee;font-weight:bold;letter-spacing:2px}
+h1{font-size:36px;margin:10px 0}
+.heading p{color:#aab5d0;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px}
+.panel{background:#18233d;border:1px solid #ffffff15;border-radius:18px;padding:20px}
+.board-area{display:flex;justify-content:center;align-items:center}
+.board{
+width:min(100%,540px);
+aspect-ratio:1;
+display:grid;
+position:relative;
+grid-template-columns:repeat(var(--size),1fr);
+grid-template-rows:repeat(var(--size),1fr);
+background-size:100% 100%;
+background-position:center;
+overflow:hidden;
+border-radius:10px;
+box-shadow:0 10px 35px #0005;
+touch-action:pan-y;
+}
+.tile{
+background-repeat:no-repeat;
+border:1px solid rgba(255,255,255,.75);
+cursor:grab;
+position:relative;
+transition:transform .15s,filter .15s;
+min-width:0;
+min-height:0;
+}
+.tile:hover{filter:brightness(1.12);z-index:2}
+.tile.selected{outline:4px solid #22d3ee;outline-offset:-4px;z-index:3}
+.tile.dragging{opacity:.4}
+.board.solved{
+display:block;
+background-repeat:no-repeat;
+background-size:100% 100%;
+}
+.board.solved .tile{display:none}
+.controls{margin-top:20px;text-align:center}
+button,select{
+border:0;border-radius:9px;padding:11px 15px;
+background:#8b5cf6;color:white;font-weight:700;cursor:pointer;
+}
+button:hover{filter:brightness(1.2)}
+select{background:#263653;border:1px solid #ffffff20}
+.action-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.stat{background:#243453;border-radius:12px;padding:15px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#22d3ee;margin-top:5px}
+.stat span{font-size:11px;color:#aab5d0}
+.side-title{font-size:16px;margin-bottom:15px}
+.image-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.image-choice{
+border:2px solid transparent;
+padding:4px;
+background:#243453;
+border-radius:10px;
+cursor:pointer;
+}
+.image-choice.active{border-color:#22d3ee}
+.image-choice img{width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:6px;display:block}
+.image-choice span{font-size:11px;display:block;padding:6px 2px 3px}
+.rules{margin-top:20px;background:#243453;border-radius:12px;padding:15px;color:#b8c6e1;font-size:12px;line-height:1.9}
+.status{font-size:13px;color:#c5d0eb;margin-top:13px;min-height:20px}
+.difficulty{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:12px;color:#c4cee4}
+.win-message{display:none;text-align:center;color:#5ee6b1;font-size:19px;font-weight:900;margin-top:15px}
+.win-message.show{display:block}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+h1{font-size:29px}
+.panel{padding:13px}
+}
+body{background:#111827;color:#F8FAFC}
+a{color:#22D3EE}
+.logo{color:#F8FAFC}.logo span{color:#7957FF}
+.heading p,.status,.difficulty,.rules,.stat span,.image-choice span{color:#CBD5E1}
+.heading small{color:#22D3EE}
+.panel,.stat,.image-choice,.rules{background:#202B46;border-color:#374151}
+.board{box-shadow:0 10px 35px rgba(121,87,255,.18)}
+.tile{border-color:#374151}
+.tile.selected{outline-color:#22D3EE}
+button{background:#7957FF;color:#F8FAFC}
+button:hover{background:#6543E8;filter:none}
+select{background:#111827;color:#F8FAFC;border-color:#374151}
+.image-choice.active{border-color:#22D3EE}
+.win-message{color:#F5B942}
+.reference-image{width:100%;display:block;aspect-ratio:1.3;object-fit:cover;border-radius:10px;border:1px solid #DCE3EF}
+.choose-image{width:100%;margin:12px 0 0;background:#173B78;color:#FFFFFF}
+.choose-image:hover{background:#2855A0;filter:none}
+body{background:#F1F5FB;color:#263449}
+a{color:#3978D5}
+.logo{color:#173B78}.logo span{color:#3978D5}
+.heading p,.status,.difficulty,.rules,.stat span{color:#64748B}
+.heading small{color:#3978D5}
+.panel,.stat,.rules{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.board{border:1px solid #DCE3EF;box-shadow:0 10px 35px rgba(23,59,120,.12)}
+.tile{border:1px solid #DCE3EF}
+.tile.selected{outline:4px solid #3978D5}
+button,select{background:#173B78;color:#FFFFFF;border:1px solid #173B78}
+button:hover{background:#2855A0;filter:none}
+select{background:#FFFFFF;color:#263449;border-color:#CBD5E1}
+.stat strong{color:#3978D5}
+.win-message{color:#3978D5}
+.rules strong{color:#263449!important}
+body{
+background:
+linear-gradient(115deg,rgba(255,255,255,.76),rgba(220,232,248,.70)),
+radial-gradient(circle at 18% 20%,#AFCBF1 0 5%,transparent 5.5%),
+radial-gradient(circle at 82% 72%,#3978D5 0 4%,transparent 4.5%),
+linear-gradient(135deg,#F7FAFF,#CFE1F7);
+background-size:100% 100%,180px 180px,220px 220px,100% 100%;
+}
+body::after{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:linear-gradient(45deg,rgba(57,120,213,.045) 25%,transparent 25%,transparent 75%,rgba(57,120,213,.045) 75%);
+background-size:28px 28px;opacity:.7;
+}
+.panel{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 16px 38px rgba(23,59,120,.10)}
+.layout,.heading{position:relative;z-index:1;animation:gameEnter .65s ease both}
+.board{box-shadow:0 18px 42px rgba(23,59,120,.18)}
+.reference-image{box-shadow:0 8px 20px rgba(23,59,120,.10)}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{
+background:
+linear-gradient(45deg,rgba(36,86,166,.035) 25%,transparent 25%,transparent 75%,rgba(36,86,166,.035) 75%),
+linear-gradient(135deg,#F7FAFF,#EDF5FF 55%,#DCEBFF);
+background-size:30px 30px,100% 100%;
+color:#34445C;
+}
+body::after{content:"";position:fixed;width:260px;height:260px;right:-130px;bottom:-130px;border-radius:50%;background:rgba(57,198,232,.08);pointer-events:none}
+.panel{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.heading h1,.side-title{color:#173B78}.heading p,.heading small,.status,.difficulty,.rules,.stat span{color:#34445C}.heading small{color:#2456A6}
+.board{border:1px solid #D9E4F2;box-shadow:0 16px 38px rgba(23,59,120,.12)}
+.tile{border:1px solid #D9E4F2}.tile.selected{outline:4px solid #39C6E8}
+button{background:#2456A6!important;border-color:#2456A6!important;color:#FFFFFF!important}.choose-image:hover,button:hover{background:#173B78!important}
+select{background:#FFFFFF!important;color:#34445C!important;border:1px solid #CBD5E1!important}.stat{background:#F7FAFF!important;border:1px solid #D9E4F2!important}.stat strong{color:#2456A6!important}.reference-image{border:1px solid #D9E4F2}.win-message{color:#2456A6}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 14% 12%,rgba(49,95,196,.18),transparent 34%),radial-gradient(ellipse at 88% 78%,rgba(119,124,255,.09),transparent 28%),#0C1020;color:#F4F6FF}
+header,main{position:relative;z-index:1}
+a{color:#527CFF}.logo{color:#F4F6FF}.logo span{color:#777CFF}
+.heading h1,.side-title{color:#F4F6FF}.heading small{color:#39C6E8}.heading p,.status,.difficulty,.rules,.stat span{color:#AAB5D0}
+.panel,.stat,.rules{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.board{background-color:#0C1020;border:1px solid #2C3B60;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+.tile{border-color:rgba(244,246,255,.54)}
+.tile.selected{outline-color:#777CFF;box-shadow:0 0 16px rgba(119,124,255,.24)}
+button{background:#315FC4!important;border-color:#315FC4!important;color:#F4F6FF!important;transition:background .2s,box-shadow .2s,transform .2s}
+button:hover{background:#527CFF!important;box-shadow:0 0 16px rgba(82,124,255,.24)}
+.choose-image{background:#777CFF!important}.choose-image:hover{background:#527CFF!important}
+select{background:#131C35!important;color:#F4F6FF!important;border:1px solid #2C3B60!important}
+.stat{background:#131C35!important}.stat strong{color:#527CFF!important}
+.reference-image{border:1px solid #2C3B60;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rules strong{color:#F4F6FF!important}.win-message{color:#777CFF}
+</style>
+</head>
+<body>
+
+<header>
+<a href="/" class="logo">Quiz<span>Point.</span></a>
+<a href="/">← All Games</a>
+</header>
+
+<main>
+<div class="heading">
+<small>PUZZLE CHALLENGE</small>
+<h1>🧩 Jigsaw Puzzle</h1>
+<p>Put the pieces together and reveal the complete picture!</p>
+</div>
+
+<div class="layout">
+<section class="panel">
+
+<div class="difficulty">
+<label for="difficulty">Difficulty:</label>
+<select id="difficulty" onchange="startGame()">
+<option value="3">Easy - 3 × 3</option>
+<option value="4">Medium - 4 × 4</option>
+<option value="5">Hard - 5 × 5</option>
+</select>
+</div>
+
+<div class="board-area">
+<div class="board" id="board"></div>
+</div>
+
+<div class="controls">
+<div class="action-row">
+<button onclick="startGame()">↻ New Puzzle</button>
+<button onclick="showHint()">👁 Preview Image</button>
+<button class="choose-image" onclick="chooseAnotherImage()">🖼 Choose Another Image</button>
+</div>
+<div class="status" id="status">Select an image and start solving!</div>
+<div class="win-message" id="winMessage">🎉 Puzzle Completed! Amazing Work!</div>
+</div>
+
+</section>
+
+<aside class="panel">
+<h3 class="side-title">Reference Image</h3>
+<div>
+<img class="reference-image" id="referenceImage" src="" alt="Current puzzle reference">
+</div>
+
+<div class="rules">
+<strong style="color:white">🎮 How to Play</strong><br>
+• Use the reference image to solve the puzzle.<br>
+• Choose your difficulty.<br>
+• Drag a piece onto another piece to swap them.<br>
+• You can also click two pieces to swap them.<br>
+• Arrange all pieces in the correct order.<br>
+• Complete the image to win!
+</div>
+
+<div class="stats" style="margin-top:18px;margin-bottom:0">
+<div class="stat">
+<span>MOVES</span>
+<strong id="moves">0</strong>
+</div>
+<div class="stat">
+<span>TIME</span>
+<strong id="timer">00:00</strong>
+</div>
+</div>
+
+</aside>
+</div>
+</main>
+
+<script>
+const images=[
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=85",
+"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85"
+];
+
+let imageIndex=-1;
+let lastImageIndex=-1;
+let size=3;
+let tiles=[];
+let moves=0;
+let seconds=0;
+let timerInterval=null;
+let selected=null;
+let solved=false;
+let started=false;
+let hintTimeout=null;
+
+const board=document.getElementById("board");
+
+function setRandomImage(){
+let nextIndex;
+do{
+nextIndex=Math.floor(Math.random()*images.length);
+}while(nextIndex===lastImageIndex&&images.length>1);
+lastImageIndex=nextIndex;
+imageIndex=nextIndex;
+
+const referenceImage=document.getElementById("referenceImage");
+referenceImage.src=images[imageIndex];
+referenceImage.alt="Current puzzle reference";
+}
+
+function chooseAnotherImage(){
+setRandomImage();
+startGame();
+document.getElementById("status").textContent="New image loaded. Arrange the pieces to complete the picture.";
+}
+
+function startGame(){
+size=Number(document.getElementById("difficulty").value);
+moves=0;
+seconds=0;
+selected=null;
+solved=false;
+started=false;
+
+clearInterval(timerInterval);
+clearTimeout(hintTimeout);
+
+document.getElementById("moves").textContent=0;
+document.getElementById("timer").textContent="00:00";
+document.getElementById("winMessage").classList.remove("show");
+document.getElementById("status").textContent="Arrange the pieces to complete the image.";
+
+board.classList.remove("solved");
+board.style.display="grid";
+board.style.setProperty("--size",size);
+board.style.backgroundImage="none";
+
+tiles=Array.from({length:size*size},(_,i)=>i);
+
+// Shuffle using random swaps to preserve a solvable puzzle
+for(let i=0;i<size*size*15;i++){
+const a=Math.floor(Math.random()*tiles.length);
+const b=Math.floor(Math.random()*tiles.length);
+[tiles[a],tiles[b]]=[tiles[b],tiles[a]];
+}
+
+if(tiles.every((v,i)=>v===i)){
+[tiles[0],tiles[1]]=[tiles[1],tiles[0]];
+}
+
+renderTiles();
+}
+
+function renderTiles(){
+board.innerHTML="";
+board.style.setProperty("--size",size);
+
+tiles.forEach((original,index)=>{
+const tile=document.createElement("div");
+tile.className="tile";
+tile.dataset.index=index;
+tile.dataset.original=original;
+
+const row=Math.floor(original/size);
+const col=original%size;
+
+tile.style.backgroundImage=`url("${images[imageIndex]}")`;
+tile.style.backgroundSize=`${size*100}% ${size*100}%`;
+tile.style.backgroundPosition=
+`${size===1?0:col/(size-1)*100}% ${size===1?0:row/(size-1)*100}%`;
+
+tile.draggable=true;
+
+tile.addEventListener("dragstart",e=>{
+if(solved)return;
+selected=index;
+tile.classList.add("dragging");
+e.dataTransfer.setData("text/plain",index);
+});
+
+tile.addEventListener("dragend",()=>{
+tile.classList.remove("dragging");
+});
+
+tile.addEventListener("dragover",e=>e.preventDefault());
+
+tile.addEventListener("drop",e=>{
+e.preventDefault();
+const from=Number(e.dataTransfer.getData("text/plain"));
+swapTiles(from,index);
+});
+
+tile.addEventListener("click",()=>handleTileClick(index));
+
+board.appendChild(tile);
+});
+}
+
+function handleTileClick(index){
+if(solved)return;
+
+if(selected===null){
+selected=index;
+board.children[index].classList.add("selected");
+document.getElementById("status").textContent="Now select another piece to swap.";
+return;
+}
+
+if(selected===index){
+board.children[index].classList.remove("selected");
+selected=null;
+return;
+}
+
+swapTiles(selected,index);
+}
+
+function swapTiles(a,b){
+if(solved||a===b)return;
+
+if(!started){
+startTimer();
+started=true;
+}
+
+[tiles[a],tiles[b]]=[tiles[b],tiles[a]];
+moves++;
+selected=null;
+
+document.getElementById("moves").textContent=moves;
+
+renderTiles();
+
+if(checkWin()){
+completePuzzle();
+}else{
+document.getElementById("status").textContent="Keep going! You're getting closer.";
+}
+}
+
+function checkWin(){
+return tiles.every((value,index)=>value===index);
+}
+
+function startTimer(){
+clearInterval(timerInterval);
+
+timerInterval=setInterval(()=>{
+seconds++;
+
+const min=String(Math.floor(seconds/60)).padStart(2,"0");
+const sec=String(seconds%60).padStart(2,"0");
+
+document.getElementById("timer").textContent=min+":"+sec;
+},1000);
+}
+
+function completePuzzle(){
+solved=true;
+clearInterval(timerInterval);
+selected=null;
+
+board.classList.add("solved");
+board.innerHTML="";
+board.style.backgroundImage=`url("${images[imageIndex]}")`;
+board.style.backgroundSize="100% 100%";
+board.style.backgroundPosition="center";
+board.style.border="none";
+board.style.boxShadow="0 10px 35px #0005";
+
+document.getElementById("status").textContent=
+"Completed in "+moves+" moves and "+document.getElementById("timer").textContent+"!";
+
+document.getElementById("winMessage").classList.add("show");
+}
+
+function showHint(){
+const old=board.style.backgroundImage;
+
+board.style.backgroundImage=`url("${images[imageIndex]}")`;
+board.style.backgroundSize="100% 100%";
+
+document.getElementById("status").textContent="Previewing the original picture...";
+
+clearTimeout(hintTimeout);
+
+hintTimeout=setTimeout(()=>{
+if(!solved){
+board.style.backgroundImage=old;
+document.getElementById("status").textContent="Now solve the puzzle!";
+}
+},1800);
+}
+
+setRandomImage();
+startGame();
+</script>
+
+</body>
+</html>

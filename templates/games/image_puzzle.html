@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Image Puzzle | QuizPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#0c1020;color:#fff;min-height:100vh;padding:24px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#9295ff}
+.back{background:#191e35;color:#c5c7d8;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:13px}
+.container{max-width:1000px;margin:40px auto}
+.heading{text-align:center;margin-bottom:28px}
+.heading h1{font-size:37px;font-weight:800}
+.heading p{color:#9299b5;font-size:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}
+.stat{background:#151a30;border:1px solid #252c49;border-radius:15px;padding:16px;text-align:center}
+.stat span{display:block;color:#9da5c3;font-size:11px;margin-bottom:8px}
+.stat strong{font-size:24px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:20px}
+.panel,.puzzle-panel{background:#151a30;border:1px solid #252c49;border-radius:20px;padding:20px}
+.panel h3{font-size:14px;margin-bottom:15px}
+.images{display:grid;gap:11px}
+.image-option{height:85px;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;position:relative;background:#202641}
+.image-option img{width:100%;height:100%;object-fit:cover}
+.image-option.active{border-color:#858aff;box-shadow:0 0 15px #777cff44}
+.image-option span{position:absolute;bottom:0;left:0;right:0;padding:6px 9px;background:#080b19aa;font-size:11px;font-weight:600}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.controls label{font-size:12px;color:#aab1ce}
+select{background:#222944;color:white;border:1px solid #3b4262;padding:10px;border-radius:9px;margin-left:6px}
+button{font-family:inherit}
+.action{border:0;background:#777cff;color:white;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+.action.secondary{background:#292f4c;color:#dce0f5}
+.board-wrap{display:flex;justify-content:center;align-items:center}
+.board{
+ width:min(100%,510px);aspect-ratio:1;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:4px;background:#0d1222;padding:4px;
+ border:1px solid #353e61;border-radius:14px;overflow:hidden;
+}
+.tile{background-repeat:no-repeat;cursor:pointer;border:1px solid #303a5c;border-radius:3px;transition:transform .15s,filter .15s}
+.tile:hover{filter:brightness(1.15)}
+.tile.selected{outline:3px solid #9295ff;outline-offset:-3px;filter:brightness(1.2)}
+.board.solved{display:block;background-size:100% 100%;background-repeat:no-repeat;border:none;padding:0}
+.message{text-align:center;margin-top:17px;color:#aab3d0;font-size:13px;min-height:20px}
+.message.win{color:#55dcb4;font-weight:700;font-size:16px}
+.preview{display:none;margin:18px auto 0;max-width:300px;text-align:center}
+.preview img{width:100%;border-radius:12px;border:1px solid #343d61}
+.preview.show{display:block}
+body{background:#F1F5FB;color:#263449}
+.back{background:#FFFFFF;color:#173B78;border:1px solid #DCE3EF}
+.logo{color:#173B78}
+.heading p,.controls label,.message,.stat span{color:#64748B}
+.stat,.panel,.puzzle-panel{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.image-option{background:#F1F5FB;border-color:#DCE3EF}
+.image-option.active{border-color:#3978D5;box-shadow:0 0 15px rgba(57,120,213,.18)}
+.image-option span{background:#173B78;color:#FFFFFF}
+select{background:#FFFFFF;color:#263449;border-color:#CBD5E1}
+.action{background:#173B78;color:#FFFFFF}
+.action:hover{background:#2855A0}
+.action.secondary{background:#DCE8F8;color:#173B78}
+.board{background:#F1F5FB;border-color:#DCE3EF}
+.tile{border-color:#DCE3EF}
+.tile.selected{outline-color:#3978D5}
+.message.win{color:#3978D5}
+.preview img{border-color:#DCE3EF}
+body{background:radial-gradient(ellipse at 85% 12%,rgba(49,95,196,.16),transparent 32%),radial-gradient(ellipse at 10% 85%,rgba(119,124,255,.08),transparent 28%),#0C1020;color:#F4F6FF}
+nav,.container{position:relative;z-index:1}
+.logo{color:#F4F6FF}.back{background:#131C35;color:#AAB5D0;border:1px solid #2C3B60}
+.back:hover{background:#1B2745;border-color:#527CFF}
+.heading h1{color:#F4F6FF}.heading p,.controls label,.message,.stat span{color:#AAB5D0}
+.stat,.panel,.puzzle-panel{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.image-option{background:#131C35;border-color:#2C3B60}
+.image-option.active{border-color:#777CFF;box-shadow:0 0 16px rgba(119,124,255,.22)}
+.image-option span{background:rgba(12,16,32,.82);color:#F4F6FF}
+select{background:#131C35;color:#F4F6FF;border:1px solid #2C3B60}
+.action{background:#315FC4;color:#F4F6FF;transition:background .2s,box-shadow .2s,transform .2s}
+.action:hover{background:#527CFF;box-shadow:0 0 16px rgba(82,124,255,.22)}
+.action.secondary{background:#2C3B60;color:#F4F6FF}
+.board{background-color:#0C1020;border-color:#2C3B60;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.tile{border-color:rgba(244,246,255,.52)}
+.tile.selected{outline-color:#777CFF;box-shadow:0 0 14px rgba(119,124,255,.22)}
+.stat strong{color:#527CFF}
+.message.win{color:#777CFF}
+.preview img{border-color:#2C3B60}
+@media(max-width:720px){
+ body{padding:15px}.container{margin:30px auto}.heading h1{font-size:29px}
+ .layout{grid-template-columns:1fr}.images{grid-template-columns:repeat(2,1fr)}
+ .image-option{height:95px}.panel,.puzzle-panel{padding:15px}
+}
+body{background:#111827;color:#F8FAFC}
+.back{background:#202B46;color:#CBD5E1;border:1px solid #374151}
+.logo{color:#7957FF}
+.heading p,.controls label,.message,.stat span{color:#CBD5E1}
+.stat,.panel,.puzzle-panel{background:#202B46;border-color:#374151}
+.image-option{background:#111827;border-color:#374151}
+.image-option.active{border-color:#7957FF;box-shadow:0 0 15px rgba(121,87,255,.35)}
+.image-option span{background:#111827;color:#F8FAFC}
+select{background:#111827;color:#F8FAFC;border-color:#374151}
+.action{background:#7957FF;color:#F8FAFC}
+.action:hover{background:#6543E8}
+.action.secondary{background:#374151;color:#F8FAFC}
+.board{background:#111827;border-color:#374151}
+.tile{border-color:#374151}
+.tile.selected{outline-color:#22D3EE}
+.message.win{color:#F5B942}
+body{
+background:
+radial-gradient(circle at 82% 10%,rgba(57,198,232,.11),transparent 24%),
+linear-gradient(145deg,#F7FAFF,#EDF5FF 55%,#DCEBFF);
+color:#34445C;
+}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(135deg,rgba(36,86,166,.025) 25%,transparent 25%,transparent 75%,rgba(36,86,166,.025) 75%);background-size:64px 64px;pointer-events:none}
+.container,.heading,nav{position:relative;z-index:1}.logo{color:#173B78}.back{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+.heading h1{color:#173B78}.heading p,.controls label,.message,.stat span{color:#34445C}
+.stat,.panel,.puzzle-panel{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.image-option{background:#F7FAFF;border:1px solid #D9E4F2}.image-option.active{border-color:#39C6E8;box-shadow:0 0 15px rgba(57,198,232,.18)}
+.image-option span{background:#173B78;color:#FFFFFF}select{background:#FFFFFF;color:#34445C;border:1px solid #CBD5E1}
+.action{background:#2456A6!important;color:#FFFFFF!important}.action:hover{background:#173B78!important}.action.secondary{background:#DCEBFF!important;color:#173B78!important}
+.board{background:#F7FAFF;border:1px solid #D9E4F2;box-shadow:0 14px 34px rgba(23,59,120,.10)}.tile{border:1px solid #D9E4F2}.tile.selected{outline:3px solid #39C6E8}.message.win{color:#2456A6}
+body{
+background:
+radial-gradient(circle at 80% 10%,rgba(57,120,213,.20),transparent 25%),
+linear-gradient(145deg,#F8FBFF,#DCE8F8 58%,#EDF5FF);
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:linear-gradient(135deg,rgba(255,255,255,.38) 25%,transparent 25%),linear-gradient(315deg,rgba(57,120,213,.04) 25%,transparent 25%);
+background-size:64px 64px;
+}
+.container,.heading,nav{position:relative;z-index:1}
+.stat,.panel,.puzzle-panel{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(23,59,120,.10)}
+.board{box-shadow:0 16px 38px rgba(23,59,120,.14)}
+.layout{animation:gameEnter .65s ease both}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="logo">QuizPoint.</div>
+ <a href="/dashboard" class="back">← Back to Games</a>
+</nav>
+
+<main class="container">
+ <header class="heading">
+  <h1>Image Puzzle</h1>
+  <p>Rearrange the mixed tiles and reveal the complete picture.</p>
+ </header>
+
+ <section class="stats">
+  <div class="stat"><span>🎯 MOVES</span><strong id="moves">0</strong></div>
+  <div class="stat"><span>⏱ TIME</span><strong id="time">00:00</strong></div>
+  <div class="stat"><span>🏆 BEST MOVES</span><strong id="best">--</strong></div>
+ </section>
+
+ <section class="layout">
+  <aside class="panel">
+   <h3>Choose Your Picture</h3>
+   <div class="images" id="images">
+    <div class="image-option active" data-index="0"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"><span>Mountain View</span></div>
+    <div class="image-option" data-index="1"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"><span>Lake Escape</span></div>
+    <div class="image-option" data-index="2"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500"><span>Ocean Blue</span></div>
+    <div class="image-option" data-index="3"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500"><span>Green Forest</span></div>
+   </div>
+  </aside>
+
+  <section class="puzzle-panel">
+   <div class="controls">
+    <label>Difficulty
+     <select id="size">
+      <option value="3">Easy · 3 × 3</option>
+      <option value="4">Medium · 4 × 4</option>
+      <option value="5">Hard · 5 × 5</option>
+     </select>
+    </label>
+    <div>
+     <button class="action secondary" onclick="togglePreview()">Preview</button>
+     <button class="action" onclick="newPuzzle()">↻ Shuffle</button>
+    </div>
+   </div>
+
+   <div class="board-wrap">
+    <div class="board" id="board"></div>
+   </div>
+
+   <div class="message" id="message">Select a picture and arrange the tiles in order.</div>
+   <div class="preview" id="preview"><img id="previewImg" src="" alt="Puzzle preview"></div>
+  </section>
+ </section>
+</main>
+
+<script>
+const pictures=[
+ "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+ "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",
+ "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900",
+ "https://images.unsplash.com/photo-1448375240586-882707db888b?w=900"
+];
+
+let imageIndex=0,size=3,tiles=[],moves=0,seconds=0;
+let selected=null,solved=false,timer=null,started=false;
+let bestMoves=Number(localStorage.getItem("quizpointImageBest")||0);
+document.getElementById("best").textContent=bestMoves||"--";
+
+document.querySelectorAll(".image-option").forEach(option=>{
+ option.addEventListener("click",()=>{
+  document.querySelectorAll(".image-option").forEach(x=>x.classList.remove("active"));
+  option.classList.add("active");
+  imageIndex=Number(option.dataset.index);
+  newPuzzle();
+ });
+});
+
+document.getElementById("size").addEventListener("change",e=>{
+ size=Number(e.target.value);
+ newPuzzle();
+});
+
+function shuffle(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+ if(array.every((v,i)=>v===i))return shuffle(array);
+ return array;
+}
+function formatTime(n){
+ return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+}
+function updateStats(){
+ document.getElementById("moves").textContent=moves;
+ document.getElementById("time").textContent=formatTime(seconds);
+}
+function startTimer(){
+ if(started)return;
+ started=true;
+ timer=setInterval(()=>{seconds++;updateStats()},1000);
+}
+function newPuzzle(){
+ clearInterval(timer);
+ started=false;seconds=0;moves=0;selected=null;solved=false;
+ tiles=shuffle(Array.from({length:size*size},(_,i)=>i));
+ document.getElementById("message").className="message";
+ document.getElementById("message").textContent="Tap two tiles to swap their positions.";
+ document.getElementById("preview").classList.remove("show");
+ updateStats();
+ render();
+}
+function render(){
+ const board=document.getElementById("board");
+ board.className="board";
+ board.style.gridTemplateColumns=`repeat(${size},1fr)`;
+ board.innerHTML="";
+ tiles.forEach((tile,index)=>{
+  const row=Math.floor(tile/size),col=tile%size;
+  const el=document.createElement("button");
+  el.type="button";
+  el.className="tile"+(selected===index?" selected":"");
+  el.style.backgroundImage=`url("${pictures[imageIndex]}")`;
+  el.style.backgroundSize=`${size*100}% ${size*100}%`;
+  el.style.backgroundPosition=`${size===1?0:col/(size-1)*100}% ${size===1?0:row/(size-1)*100}%`;
+  el.addEventListener("click",()=>selectTile(index));
+  board.appendChild(el);
+ });
+}
+function selectTile(index){
+ if(solved)return;
+ startTimer();
+ if(selected===null){
+  selected=index;
+  render();
+  return;
+ }
+ if(selected===index){
+  selected=null;render();return;
+ }
+ [tiles[selected],tiles[index]]=[tiles[index],tiles[selected]];
+ selected=null;
+ moves++;
+ updateStats();
+ if(tiles.every((v,i)=>v===i)){
+  finishPuzzle();
+ }else{
+  render();
+ }
+}
+function finishPuzzle(){
+ solved=true;
+ clearInterval(timer);
+ const board=document.getElementById("board");
+ board.innerHTML="";
+ board.className="board solved";
+ board.style.backgroundImage=`url("${pictures[imageIndex]}")`;
+ board.style.backgroundSize="100% 100%";
+ board.style.gridTemplateColumns="none";
+ board.style.border="none";
+ board.style.padding="0";
+ if(!bestMoves||moves<bestMoves){
+  bestMoves=moves;
+  localStorage.setItem("quizpointImageBest",bestMoves);
+  document.getElementById("best").textContent=bestMoves;
+ }
+ const msg=document.getElementById("message");
+ msg.className="message win";
+ msg.textContent=`🎉 Puzzle completed! ${moves} moves · ${formatTime(seconds)}`;
+}
+function togglePreview(){
+ const preview=document.getElementById("preview");
+ preview.classList.toggle("show");
+ document.getElementById("previewImg").src=pictures[imageIndex];
+}
+newPuzzle();
+</script>
+</body>
+</html>

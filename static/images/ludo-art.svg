@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17264B"/><stop offset="1" stop-color="#315FC4"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#050913" flood-opacity=".55"/></filter></defs>
+  <rect width="640" height="360" fill="url(#bg)"/><circle cx="530" cy="280" r="110" fill="#777CFF" opacity=".13"/>
+  <g transform="rotate(-5 320 180)" filter="url(#shadow)"><rect x="210" y="30" width="270" height="300" rx="24" fill="#F4F6FF"/>
+    <rect x="231" y="51" width="94" height="94" rx="18" fill="#315FC4"/><rect x="365" y="51" width="94" height="94" rx="18" fill="#777CFF"/><rect x="231" y="215" width="94" height="94" rx="18" fill="#527CFF"/><rect x="365" y="215" width="94" height="94" rx="18" fill="#131C35"/>
+    <path d="M325 51h40v94h-40zm0 164h40v94h-40zM231 145h94v70h-94zm134 0h94v70h-94z" fill="#D8E0F7"/><path d="M325 145l20 20 20-20v70l-20-20-20 20z" fill="#39C6E8"/>
+    <g fill="#fff"><circle cx="260" cy="80" r="10"/><circle cx="296" cy="80" r="10"/><circle cx="260" cy="116" r="10"/><circle cx="296" cy="116" r="10"/><circle cx="394" cy="80" r="10"/><circle cx="430" cy="80" r="10"/><circle cx="394" cy="116" r="10"/><circle cx="430" cy="116" r="10"/></g>
+  </g>
+</svg>

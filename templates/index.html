@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizPoint | Play. Challenge. Enjoy.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #111827;
+            color: #F8FAFC;
+        }
+
+        header {
+            height: 76px;
+            background: #202B46;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #374151;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #F8FAFC;
+        }
+
+        .logo span { color: #7957FF; }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #CBD5E1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        nav a:hover { color: #22D3EE; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-actions a {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 11px 17px;
+            border-radius: 5px;
+        }
+
+        .login {
+            color: #F8FAFC;
+            border: 1px solid #7957FF;
+        }
+
+        .register {
+            color: white;
+            background: #7957FF;
+        }
+
+        .hero {
+            max-width: 1180px;
+            margin: auto;
+            padding: 90px 24px 75px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .eyebrow {
+            color: #F5B942;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 57px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+            color: #F8FAFC;
+        }
+
+        .hero h1 span { color: #7957FF; }
+
+        .hero p {
+            color: #CBD5E1;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 13px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions a {
+            text-decoration: none;
+            padding: 14px 21px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .primary {
+            background: #7957FF;
+            color: #F8FAFC;
+        }
+        .primary:hover { background: #6543E8; }
+
+        .secondary {
+            color: #F8FAFC;
+            border: 1px solid #374151;
+            background: #202B46;
+        }
+
+        .hero-art {
+            min-height: 320px;
+            background: #202B46;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 30px;
+            align-content: center;
+        }
+
+        .art-item {
+            min-height: 110px;
+            background: #111827;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 48px;
+            border: 1px solid #374151;
+        }
+
+        .stats {
+            background: #202B46;
+            border-top: 1px solid #374151;
+            border-bottom: 1px solid #374151;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 25px 7%;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 23px;
+            color: #22D3EE;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #CBD5E1;
+        }
+
+        .games-section {
+            max-width: 1180px;
+            margin: auto;
+            padding: 65px 24px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #828999;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .game-card {
+            background: #202B46;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            padding: 23px 18px;
+            text-align: center;
+        }
+
+        .game-card .emoji {
+            font-size: 39px;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .game-card p {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #CBD5E1;
+        }
+
+        .cta {
+            margin: 10px auto 65px;
+            max-width: 1130px;
+            background: #202B46;
+            color: white;
+            border-radius: 9px;
+            padding: 38px 30px;
+            text-align: center;
+        }
+
+        .cta h2 { font-size: 25px; margin-bottom: 10px; }
+        .cta p { color: #dce2f2; font-size: 13px; }
+
+        .cta a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #7957FF;
+            color: #F8FAFC;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        footer {
+            background: #111827;
+            border-top: 1px solid #374151;
+            text-align: center;
+            padding: 24px;
+            font-size: 11px;
+            color: #CBD5E1;
+        }
+
+        /* Premium Blue + White theme */
+        body { background:#F1F5FB; color:#263449; }
+        header { background:#FFFFFF; border-bottom:1px solid #DCE3EF; box-shadow:0 3px 18px rgba(23,59,120,.06); }
+        .logo { color:#173B78; }
+        .logo span { color:#3978D5; }
+        nav a { color:#64748B; }
+        nav a:hover { color:#3978D5; }
+        .login { color:#173B78; border:1px solid #173B78; background:#FFFFFF; }
+        .login:hover { background:#DCE8F8; }
+        .register,.primary { color:#FFFFFF; background:#173B78; }
+        .register:hover,.primary:hover { background:#2855A0; }
+        .eyebrow { color:#3978D5; }
+        .hero h1 { color:#263449; }
+        .hero h1 span { color:#3978D5; }
+        .hero p { color:#64748B; }
+        .secondary { color:#173B78; border:1px solid #CBD5E1; background:#FFFFFF; }
+        .secondary:hover { background:#DCE8F8; }
+        .hero-art { background:#DCE8F8; }
+        .art-item { background:#FFFFFF; border:1px solid #DCE3EF; box-shadow:0 8px 22px rgba(23,59,120,.08); }
+        .stats { background:#FFFFFF; border-color:#DCE3EF; }
+        .stat strong { color:#173B78; }
+        .stat span,.section-heading p,.game-card p { color:#64748B; }
+        .game-card { background:#FFFFFF; border:1px solid #DCE3EF; box-shadow:0 8px 24px rgba(23,59,120,.05); }
+        .cta { background:#173B78; color:#FFFFFF; box-shadow:0 12px 28px rgba(23,59,120,.12); }
+        .cta p { color:#DCE8F8; }
+        .cta a { background:#3978D5; color:#FFFFFF; }
+        .cta a:hover { background:#2855A0; }
+        footer { background:#FFFFFF; border-top:1px solid #DCE3EF; color:#64748B; }
+
+        @media(max-width: 850px) {
+            nav { display: none; }
+            .hero { grid-template-columns: 1fr; padding-top: 60px; }
+            .hero-art { min-height: 250px; }
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 520px) {
+            header { padding: 0 16px; }
+            .nav-actions { gap: 7px; }
+            .nav-actions a { padding: 9px 11px; }
+            .hero h1 { font-size: 39px; }
+            .stats { padding: 20px 8px; }
+            .stat strong { font-size: 19px; }
+            .stat span { font-size: 10px; }
+            .game-grid { grid-template-columns: 1fr 1fr; }
+            .cta { margin: 10px 15px 45px; }
+        }
+        /* Bright Modern Gaming homepage */
+        body{background:#F7FAFF;color:#34445C}
+        header{background:#FFFFFF;border-bottom:1px solid #D9E4F2;box-shadow:0 4px 18px rgba(23,59,120,.06)}
+        .logo{color:#173B78}.logo span{color:#2456A6}
+        nav a{color:#34445C}nav a:hover{color:#2456A6}
+        .login{color:#173B78;border:1px solid #D9E4F2;background:#FFFFFF}.login:hover{background:#DCEBFF}
+        .register,.primary{background:#2456A6;color:#FFFFFF}.register:hover,.primary:hover{background:#173B78}
+        .hero{background:linear-gradient(135deg,#F7FAFF 0%,#EDF5FF 58%,#DCEBFF 100%)}
+        .eyebrow{color:#2456A6}.hero h1{color:#173B78}.hero h1 span{color:#2456A6}.hero p{color:#34445C}
+        .secondary{color:#173B78;border:1px solid #D9E4F2;background:#FFFFFF}.secondary:hover{background:#DCEBFF}
+        .hero-art{background:#DCEBFF;border:1px solid #D9E4F2}.art-item{background:#FFFFFF;border:1px solid #D9E4F2;box-shadow:0 8px 22px rgba(23,59,120,.08)}
+        .stats{background:#FFFFFF;border-color:#D9E4F2}.stat strong{color:#173B78}.stat span{color:#34445C}
+        .game-card{background:#FFFFFF;border:1px solid #D9E4F2;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+        .game-card p,.section-heading p{color:#34445C}.cta{background:linear-gradient(125deg,#173B78,#2456A6);box-shadow:0 14px 32px rgba(23,59,120,.12)}.cta p{color:#F7FAFF}.cta a{background:#39C6E8;color:#173B78}
+        footer{background:#FFFFFF;border-top:1px solid #D9E4F2;color:#34445C}
+
+        /* Premium QuizPoint navy theme */
+        body {
+            position:relative;
+            overflow-x:hidden;
+            color:#F4F6FF;
+            background:
+                radial-gradient(ellipse at 12% 18%,rgba(49,95,196,.18),transparent 34%),
+                radial-gradient(ellipse at 88% 76%,rgba(119,124,255,.09),transparent 30%),
+                #0C1020;
+            background-size:150% 150%;
+            animation:homeAtmosphere 18s ease-in-out infinite alternate;
+        }
+        body::before {
+            content:"";
+            position:fixed;
+            inset:0;
+            z-index:0;
+            pointer-events:none;
+            background-image:radial-gradient(rgba(170,181,208,.3) .7px,transparent .7px);
+            background-size:36px 36px;
+            opacity:.12;
+        }
+        header,.hero,.stats,.games-section,.cta,footer { position:relative;z-index:1; }
+        header {
+            background:rgba(19,28,53,.92);
+            border-bottom:1px solid #2C3B60;
+            box-shadow:0 8px 26px rgba(0,0,0,.2);
+            backdrop-filter:blur(14px);
+        }
+        .logo { color:#F4F6FF; }
+        .logo span { color:#777CFF; }
+        nav a { color:#AAB5D0;transition:color .2s; }
+        nav a:hover { color:#527CFF; }
+        .login {
+            color:#DCE4FF;
+            border:1px solid #2C3B60;
+            background:#131C35;
+            transition:background .2s,border-color .2s,transform .2s;
+        }
+        .login:hover { background:#1B2745;border-color:#527CFF;transform:translateY(-1px); }
+        .register,.primary {
+            color:#F4F6FF;
+            background:linear-gradient(110deg,#315FC4,#527CFF);
+            box-shadow:0 7px 18px rgba(49,95,196,.22);
+            transition:background .2s,box-shadow .2s,transform .2s;
+        }
+        .register:hover,.primary:hover {
+            color:#F4F6FF;
+            background:linear-gradient(110deg,#527CFF,#777CFF);
+            box-shadow:0 10px 24px rgba(82,124,255,.24);
+            transform:translateY(-1px);
+        }
+        .hero {
+            background:
+                radial-gradient(ellipse at 75% 20%,rgba(49,95,196,.18),transparent 38%),
+                linear-gradient(135deg,#0C1020,#131C35 62%,#111A32);
+            border-bottom:1px solid rgba(44,59,96,.55);
+        }
+        .eyebrow { color:#777CFF; }
+        .hero h1 { color:#F4F6FF; }
+        .hero h1 span { color:#527CFF; }
+        .hero p { color:#AAB5D0; }
+        .secondary {
+            color:#DCE4FF;
+            border:1px solid #2C3B60;
+            background:#1B2745;
+            transition:background .2s,border-color .2s,transform .2s;
+        }
+        .secondary:hover { color:#F4F6FF;background:#26375E;border-color:#527CFF;transform:translateY(-1px); }
+        .hero-art {
+            background:
+                radial-gradient(circle at 50% 45%,rgba(82,124,255,.18),transparent 66%),
+                #131C35;
+            border:1px solid #2C3B60;
+            box-shadow:0 18px 38px rgba(0,0,0,.24);
+        }
+        .art-item {
+            background:linear-gradient(145deg,#1B2745,#131C35);
+            border:1px solid #2C3B60;
+            box-shadow:0 9px 22px rgba(0,0,0,.2);
+            transition:transform .25s,border-color .25s,box-shadow .25s;
+        }
+        .art-item:hover { transform:translateY(-4px);border-color:#527CFF;box-shadow:0 12px 26px rgba(49,95,196,.2); }
+        .stats { background:#131C35;border-color:#2C3B60; }
+        .stat strong { color:#527CFF; }
+        .stat span,.section-heading p,.game-card p { color:#AAB5D0; }
+        .section-heading h2,.game-card h3 { color:#F4F6FF; }
+        .game-card {
+            background:linear-gradient(150deg,#1B2745,#151F3A);
+            border:1px solid #2C3B60;
+            border-radius:12px;
+            box-shadow:0 10px 26px rgba(0,0,0,.2);
+            transition:transform .28s,border-color .28s,box-shadow .28s;
+            animation:homeRise .6s ease both;
+        }
+        .game-card:nth-child(2){animation-delay:.05s}.game-card:nth-child(3){animation-delay:.1s}
+        .game-card:nth-child(4){animation-delay:.15s}.game-card:nth-child(5){animation-delay:.2s}
+        .game-card:nth-child(6){animation-delay:.25s}.game-card:nth-child(7){animation-delay:.3s}
+        .game-card:nth-child(8){animation-delay:.35s}
+        .game-card:hover { transform:translateY(-5px);border-color:#527CFF;box-shadow:0 16px 34px rgba(49,95,196,.2); }
+        .cta {
+            background:linear-gradient(120deg,#131C35,#1B2B56 65%,#263D79);
+            color:#F4F6FF;
+            border:1px solid #2C3B60;
+            box-shadow:0 16px 36px rgba(0,0,0,.22);
+        }
+        .cta p { color:#AAB5D0; }
+        .cta a {
+            background:#315FC4;
+            color:#F4F6FF;
+            box-shadow:0 7px 18px rgba(49,95,196,.22);
+            transition:background .2s,box-shadow .2s,transform .2s;
+        }
+        .cta a:hover { background:#527CFF;box-shadow:0 10px 22px rgba(82,124,255,.24);transform:translateY(-1px); }
+        footer { background:#0C1020;border-top:1px solid #2C3B60;color:#AAB5D0; }
+        @keyframes homeAtmosphere { from{background-position:0% 50%}to{background-position:100% 50%} }
+        @keyframes homeRise { from{opacity:0}to{opacity:1} }
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Quiz<span>Point</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="{{ url_for('login') }}" class="login">Login</a>
+        <a href="{{ url_for('register') }}" class="register">Join Now</a>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <div class="eyebrow">YOUR PLACE TO PLAY</div>
+
+        <h1>Play More.<br><span>Enjoy Every Moment.</span></h1>
+
+        <p>
+            Take a break from your routine with a collection of
+            classic games, brain puzzles and fun challenges.
+            Pick a game, invite a friend and start playing.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="primary">Create Free Account →</a>
+            <a href="#games" class="secondary">Explore Games</a>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-item">🎲</div>
+        <div class="art-item">🧩</div>
+        <div class="art-item">🎮</div>
+        <div class="art-item">🃏</div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <strong>08</strong>
+        <span>Playable Games</span>
+    </div>
+    <div class="stat">
+        <strong>∞</strong>
+        <span>Fun Moments</span>
+    </div>
+    <div class="stat">
+        <strong>100%</strong>
+        <span>Entertainment</span>
+    </div>
+</section>
+
+<section class="games-section" id="games">
+    <div class="section-heading">
+        <h2>Find Your Next Game</h2>
+        <p>Something fun for every kind of player.</p>
+    </div>
+
+    <div class="game-grid">
+        <div class="game-card">
+            <div class="emoji">🐍</div>
+            <h3>Snake & Ladder</h3>
+            <p>Climb ladders and avoid the snakes.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">⭕</div>
+            <h3>Tic Tac Toe</h3>
+            <p>Challenge a friend or the computer.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🧩</div>
+            <h3>Jigsaw Puzzle</h3>
+            <p>Put all the pieces together.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🖼️</div>
+            <h3>Image Puzzle</h3>
+            <p>Rearrange tiles to reveal the picture.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🎲</div>
+            <h3>Ludo</h3>
+            <p>Race your tokens to the finish.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🃏</div>
+            <h3>Memory Match</h3>
+            <p>Find matching pairs of cards.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">🔨</div>
+            <h3>Whack-a-Mole</h3>
+            <p>Hit targets before time runs out.</p>
+        </div>
+
+        <div class="game-card">
+            <div class="emoji">✊</div>
+            <h3>Rock Paper Scissors</h3>
+            <p>Make your move and win the round.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="about">
+    <h2>Ready to Start Playing?</h2>
+    <p>Create your account and explore all the games on QuizPoint.</p>
+    <a href="{{ url_for('register') }}">Get Started Now →</a>
+</section>
+
+<footer>
+    © 2026 QuizPoint. Play, challenge and enjoy.
+</footer>
+
+</body>
+</html>

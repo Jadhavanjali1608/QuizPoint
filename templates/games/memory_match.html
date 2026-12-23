@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match | QuizPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#0c1020;color:#fff;min-height:100vh;padding:24px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#9295ff}
+.back{text-decoration:none;color:#c5c7d8;background:#191e35;padding:11px 18px;border-radius:12px;font-size:13px}
+.container{max-width:1000px;margin:42px auto}
+.heading{text-align:center;margin-bottom:28px}
+.heading h1{font-size:37px;font-weight:800}
+.heading p{font-size:14px;color:#9299b5;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.stat{background:#151a30;border:1px solid #252c49;border-radius:15px;padding:17px;text-align:center}
+.stat span{display:block;color:#969fbd;font-size:11px;margin-bottom:8px}
+.stat strong{font-size:24px;color:#fff}
+.game-area{background:#151a30;border:1px solid #252c49;border-radius:22px;padding:25px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.level{color:#aab1ce;font-size:13px}
+.level select{margin-left:8px;background:#222944;color:white;border:1px solid #3b4262;padding:9px 12px;border-radius:9px}
+.new-game{border:0;background:#777cff;color:white;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:590px;margin:auto}
+.card{aspect-ratio:1;border:1px solid #363e62;border-radius:16px;background:linear-gradient(145deg,#292f50,#1b2140);cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .45s,background .3s;display:flex;align-items:center;justify-content:center;user-select:none}
+.card::before{content:"?";font-size:34px;font-weight:800;color:#858aff;position:absolute;transition:opacity .2s}
+.card .emoji{font-size:clamp(28px,5vw,48px);opacity:0;transform:rotateY(180deg);transition:opacity .2s}
+.card.flipped{transform:rotateY(180deg);background:#30385d;border-color:#8186ff}
+.card.flipped::before,.card.matched::before{opacity:0}
+.card.flipped .emoji,.card.matched .emoji{opacity:1}
+.card.matched{background:#173b3b;border-color:#35c9a3;cursor:default;animation:match .35s ease}
+@keyframes match{50%{transform:scale(1.07) rotateY(180deg)}}
+.message{text-align:center;margin-top:22px;color:#aeb6d3;font-size:13px;min-height:20px}
+.message.win{color:#55e0b7;font-weight:700;font-size:16px}
+body{background:#F1F5FB;color:#263449}
+.back{background:#FFFFFF;color:#173B78;border:1px solid #DCE3EF}
+.logo{color:#173B78}
+.heading p,.level,.message{color:#64748B}
+.stat,.game-area{background:#FFFFFF;border-color:#DCE3EF;box-shadow:0 8px 24px rgba(23,59,120,.06)}
+.stat span{color:#64748B}
+.stat strong{color:#263449}
+.level select{background:#FFFFFF;color:#263449;border-color:#CBD5E1}
+.new-game{background:#173B78;color:#FFFFFF}
+.new-game:hover{background:#2855A0}
+.card{background:linear-gradient(145deg,#FFFFFF,#DCE8F8);border-color:#DCE3EF}
+.card::before{color:#3978D5}
+.card.flipped{background:#DCE8F8;border-color:#3978D5}
+.card.matched{background:#EDF5FF;border-color:#3978D5}
+.message.win{color:#3978D5}
+@media(max-width:650px){
+ body{padding:16px}.container{margin:30px auto}.heading h1{font-size:29px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .game-area{padding:15px}.grid{gap:8px}.card{border-radius:11px}
+ .toolbar{align-items:flex-start;flex-direction:column}
+}
+body{background:#111827;color:#F8FAFC}
+.back{background:#202B46;color:#CBD5E1;border:1px solid #374151}
+.logo{color:#7957FF}
+.heading p,.level,.message{color:#CBD5E1}
+.stat,.game-area{background:#202B46;border-color:#374151}
+.stat span{color:#CBD5E1}
+.level select{background:#111827;color:#F8FAFC;border-color:#374151}
+.new-game{background:#7957FF;color:#F8FAFC}
+.new-game:hover{background:#6543E8}
+.grid{border-radius:16px}
+.card{background:linear-gradient(145deg,#202B46,#111827);border-color:#374151}
+.card::before{color:#22D3EE}
+.card.flipped{background:#202B46;border-color:#7957FF}
+.card.matched{background:#202B46;border-color:#22D3EE}
+.message.win{color:#F5B942}
+body{
+background:
+radial-gradient(circle at 18% 16%,rgba(57,198,232,.10) 0 52px,transparent 53px),
+radial-gradient(circle at 84% 78%,rgba(36,86,166,.08) 0 68px,transparent 69px),
+linear-gradient(135deg,#F7FAFF,#EDF5FF 55%,#DCEBFF);
+background-size:180px 180px,240px 240px,100% 100%;
+color:#34445C;
+}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,rgba(36,86,166,.025) 0 12px,transparent 12px 24px);pointer-events:none}
+.container,nav{position:relative;z-index:1}.logo{color:#173B78}.back{background:#FFFFFF;color:#173B78;border:1px solid #D9E4F2}
+.heading h1{color:#173B78}.heading p,.level,.message{color:#34445C}
+.stat,.game-area{background:rgba(255,255,255,.96)!important;border:1px solid #D9E4F2!important;box-shadow:0 14px 34px rgba(23,59,120,.09)}
+.stat span{color:#34445C}.stat strong{color:#173B78!important}.level select{background:#FFFFFF;color:#34445C;border:1px solid #CBD5E1}
+.new-game{background:#2456A6!important;color:#FFFFFF!important}.new-game:hover{background:#173B78!important}
+.card{background:linear-gradient(145deg,#FFFFFF,#DCEBFF)!important;border:1px solid #D9E4F2!important;box-shadow:0 7px 16px rgba(23,59,120,.07)}
+.card::before{color:#2456A6}.card.flipped{background:#EDF5FF!important;border-color:#39C6E8!important}.card.matched{background:#DCEBFF!important;border-color:#2456A6!important}.message.win{color:#2456A6}
+body{
+background:
+radial-gradient(circle at 20% 15%,rgba(57,120,213,.13) 0 55px,transparent 56px),
+radial-gradient(circle at 82% 78%,rgba(23,59,120,.10) 0 70px,transparent 71px),
+linear-gradient(135deg,#F7FAFF,#DCE8F8);
+background-size:180px 180px,240px 240px,100% 100%;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:repeating-linear-gradient(45deg,rgba(57,120,213,.025) 0 12px,transparent 12px 24px);
+}
+.container,nav{position:relative;z-index:1}
+.stats,.game-area{box-shadow:0 14px 34px rgba(23,59,120,.10)}
+.game-area{animation:gameEnter .65s ease both}
+.card{box-shadow:0 7px 16px rgba(23,59,120,.08)}
+.card:hover{box-shadow:0 10px 22px rgba(57,120,213,.16)}
+.new-game{background:linear-gradient(135deg,#173B78,#3978D5)}
+@keyframes gameEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body{background:radial-gradient(ellipse at 18% 12%,rgba(49,95,196,.15),transparent 32%),radial-gradient(ellipse at 88% 85%,rgba(119,124,255,.09),transparent 29%),#0C1020;color:#F4F6FF}
+nav,.container{position:relative;z-index:1}
+.logo{color:#F4F6FF}.back{background:#131C35;color:#AAB5D0;border:1px solid #2C3B60}
+.back:hover{background:#1B2745;border-color:#527CFF}
+.heading h1{color:#F4F6FF}.heading p,.level,.message{color:#AAB5D0}
+.stat,.game-area{background:#1B2745!important;border:1px solid #2C3B60!important;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.stat span{color:#AAB5D0}.stat strong{color:#F4F6FF}
+.level select{background:#131C35;color:#F4F6FF;border:1px solid #2C3B60}
+.new-game{background:#315FC4;color:#F4F6FF;transition:background .2s,box-shadow .2s,transform .2s}
+.new-game:hover{background:#527CFF;box-shadow:0 0 16px rgba(82,124,255,.24)}
+.card{background:linear-gradient(145deg,#26375E,#131C35)!important;border:1px solid #2C3B60!important;box-shadow:0 8px 18px rgba(0,0,0,.2);transition:transform .45s,background .3s,border-color .25s,box-shadow .25s}
+.card::before{color:#777CFF}.card.flipped{background:#315FC4!important;border-color:#527CFF!important;box-shadow:0 0 18px rgba(82,124,255,.2)}
+.card.matched{background:#183B43!important;border-color:#39C6E8!important;box-shadow:0 0 15px rgba(57,198,232,.15)}
+.message.win{color:#39C6E8}
+</style>
+</head>
+<body>
+<nav>
+ <div class="logo">QuizPoint.</div>
+ <a href="/dashboard" class="back">← Back to Games</a>
+</nav>
+
+<main class="container">
+ <header class="heading">
+  <h1>Memory Match</h1>
+  <p>Flip the cards, find matching pairs and challenge your memory.</p>
+ </header>
+
+ <section class="stats">
+  <div class="stat"><span>⏱ TIME</span><strong id="time">00:00</strong></div>
+  <div class="stat"><span>🎯 MOVES</span><strong id="moves">0</strong></div>
+  <div class="stat"><span>✨ MATCHED</span><strong id="matched">0/8</strong></div>
+  <div class="stat"><span>🏆 BEST TIME</span><strong id="best">--:--</strong></div>
+ </section>
+
+ <section class="game-area">
+  <div class="toolbar">
+   <div class="level">Difficulty:
+    <select id="difficulty">
+     <option value="8">Easy · 8 pairs</option>
+     <option value="10">Medium · 10 pairs</option>
+     <option value="12">Hard · 12 pairs</option>
+    </select>
+   </div>
+   <button class="new-game" onclick="startGame()">↻ New Game</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="message" id="message">Find all matching pairs to win!</div>
+ </section>
+</main>
+
+<script>
+const allEmojis=["🍕","🚀","🎮","🐼","🌈","🍩","🦋","🎧","⚽","🍓","🧸","🌻"];
+let cards=[],first=null,second=null,locked=false,moves=0,matched=0;
+let seconds=0,timer=null,started=false;
+let bestTimes={8:Infinity,10:Infinity,12:Infinity};
+
+function formatTime(s){
+ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function updateStats(){
+ document.getElementById("time").textContent=formatTime(seconds);
+ document.getElementById("moves").textContent=moves;
+ document.getElementById("matched").textContent=matched+"/"+cards.length/2;
+ const n=Number(document.getElementById("difficulty").value);
+ document.getElementById("best").textContent=bestTimes[n]===Infinity?"--:--":formatTime(bestTimes[n]);
+}
+function shuffle(arr){
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+ return arr;
+}
+function startGame(){
+ clearInterval(timer);
+ const pairs=Number(document.getElementById("difficulty").value);
+ cards=shuffle([...allEmojis.slice(0,pairs),...allEmojis.slice(0,pairs)]);
+ first=null;second=null;locked=false;moves=0;matched=0;seconds=0;started=false;
+ document.getElementById("message").className="message";
+ document.getElementById("message").textContent="Find all matching pairs to win!";
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ grid.style.gridTemplateColumns=pairs===12?"repeat(4,1fr)":"repeat(4,1fr)";
+ cards.forEach((emoji,index)=>{
+  const card=document.createElement("button");
+  card.className="card";
+  card.type="button";
+  card.dataset.index=index;
+  card.innerHTML='<span class="emoji">'+emoji+'</span>';
+  card.addEventListener("click",()=>flipCard(card,emoji));
+  grid.appendChild(card);
+ });
+ updateStats();
+}
+function startTimer(){
+ if(started)return;
+ started=true;
+ timer=setInterval(()=>{seconds++;updateStats()},1000);
+}
+function flipCard(card,emoji){
+ if(locked||card.classList.contains("flipped")||card.classList.contains("matched"))return;
+ startTimer();
+ card.classList.add("flipped");
+ if(!first){first={card,emoji};return}
+ second={card,emoji};
+ moves++;
+ updateStats();
+ if(first.emoji===second.emoji){
+  first.card.classList.add("matched");
+  second.card.classList.add("matched");
+  first=null;second=null;
+  matched++;
+  updateStats();
+  if(matched===cards.length/2)finishGame();
+ }else{
+  locked=true;
+  setTimeout(()=>{
+   first.card.classList.remove("flipped");
+   second.card.classList.remove("flipped");
+   first=null;second=null;locked=false;
+  },850);
+ }
+}
+function finishGame(){
+ clearInterval(timer);
+ const n=Number(document.getElementById("difficulty").value);
+ if(seconds<bestTimes[n])bestTimes[n]=seconds;
+ updateStats();
+ const msg=document.getElementById("message");
+ msg.className="message win";
+ msg.textContent="🎉 Amazing! You matched every pair in "+formatTime(seconds)+"!";
+}
+document.getElementById("difficulty").addEventListener("change",startGame);
+startGame();
+</script>
+</body>
+</html>
